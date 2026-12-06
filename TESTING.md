@@ -21,7 +21,7 @@ npx playwright install chromium
 
 # 2. Run everything
 npm run test:e2e        # browser suite (86 tests across 6 spec files; first run includes a next build)
-npm test                # unit suite (210 tests across 24 files)
+npm test                # unit suite (102 tests across 22 files)
 npm run typecheck
 npm run lint
 npm run lint:ox
@@ -58,17 +58,17 @@ Shared helpers + deterministic fixtures live in `test/e2e/helpers.ts`
 (lecture text, standard-answer lookup, matching-pair lookup, deterministic
 correct/wrong answering, and browser error tracking).
 
-### 2.2 Unit tests (`test/`) - 210 tests across 24 files
+### 2.2 Unit tests (`test/`) - 102 tests across 22 files
 
 | File | Covers |
 |------|--------|
-| `test/quiz-export.test.ts` | Anki/CSV builders; **new**: `buildPrintHtml` (no inline scripts, topic-label formatting, HTML escaping, matching answer key), `buildCramSheetHtml` (topic grouping, answer + distractors, Key Points fallback, escaping) |
+| `test/quiz-export.test.ts` | Anki/CSV builders (CSV formula neutralization); `buildPrintHtml` (no inline scripts, matching answer key, HTML escaping), `buildCramSheetHtml` (topic grouping, answer + distractors, escaping) |
 | `test/quiz-processors.test.ts` | `processQuiz` shuffling, and the **Practice Missed mapping regression** (raw-index vs processed-index) |
 | `test/utils.test.ts` | `formatTopicLabel` camelCase/acronym/whitespace edge cases |
 | `test/llm.test.ts` | chat-message building, response parsing, provider resolution |
 | `test/web-reader.test.ts` | **new**: SSRF hardening: non-http(s) protocols, malformed URLs, embedded credentials, private/loopback/link-local IPs (`127.0.0.1`, `10.x`, `192.168.x`, `169.254.169.254`, `[::1]`) |
 | `test/chunks-and-schemas.test.ts`, `test/extract-json.test.ts`, `test/quiz-validators.test.ts`, `test/rate-limit.test.ts` | chunking, JSON extraction, zod schemas, rate limiting |
-| `test/device-cookie.test.ts`, `test/security-hardening.test.ts`, `test/integration-boundaries.test.ts`, `test/generation-recovery.test.ts` | signed device and bot cookies, Turnstile and rate-limit boundaries, score invariants, bounded reads, CSV neutralization, base URL validation, cancellation, provider fallback |
+| `test/device-cookie.test.ts`, `test/security-hardening.test.ts`, `test/generation-recovery.test.ts` | signed device and bot cookies, Turnstile and rate-limit boundaries, score invariants, bounded reads, base URL validation, cancellation, provider fallback |
 
 ---
 
@@ -260,7 +260,7 @@ src/
 
 | Gate | Result |
 |------|--------|
-| `npm test` (Vitest) | 24 files / **210 tests** passing |
+| `npm test` (Vitest) | 22 files / **102 tests** passing |
 | `npm run typecheck` | clean |
 | `npm run lint` (eslint) | clean |
 | `npm run lint:ox` (oxlint + anti-slop) | clean |

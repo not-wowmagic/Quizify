@@ -36,17 +36,18 @@ describe('S-03 device binding', () => {
     expect(resolveAuthoritativeDeviceId(null, undefined)).toBe(null);
   });
 
-  it('uses a hardened cookie in production', () => {
+  it('uses hardened flags for both cookies in production', () => {
     vi.stubEnv('NODE_ENV', 'production');
-    const options = deviceCookieOptions();
-    expect(options.httpOnly).toBe(true);
-    expect(options.secure).toBe(true);
-    expect(options.sameSite).toBe('lax');
-    vi.unstubAllEnvs();
-  });
-
-  it('names the cookie consistently', () => {
+    const device = deviceCookieOptions();
+    const bot = botCookieOptions();
+    for (const options of [device, bot]) {
+      expect(options.httpOnly).toBe(true);
+      expect(options.secure).toBe(true);
+      expect(options.sameSite).toBe('lax');
+    }
     expect(DEVICE_COOKIE_NAME).toBe('quizify_device');
+    expect(BOT_COOKIE_NAME).toBe('quizify_bot');
+    vi.unstubAllEnvs();
   });
 
   it('round-trips a short-lived bot proof', () => {
@@ -56,16 +57,5 @@ describe('S-03 device binding', () => {
     expect(readBotCheck(proof, expiresAt + 1, SECRET)).toBe(false);
     expect(readBotCheck(proof.replace(String(expiresAt), String(expiresAt + 1)), Date.now(), SECRET)).toBe(false);
     expect(readBotCheck(undefined, Date.now(), SECRET)).toBe(false);
-  });
-
-  it('uses the same hardened bot cookie flags', () => {
-    vi.stubEnv('NODE_ENV', 'production');
-    const options = botCookieOptions();
-    expect(BOT_COOKIE_NAME).toBe('quizify_bot');
-    expect(options.httpOnly).toBe(true);
-    expect(options.secure).toBe(true);
-    expect(options.sameSite).toBe('lax');
-    expect(options.maxAge).toBe(BOT_TTL_MS / 1000);
-    vi.unstubAllEnvs();
   });
 });

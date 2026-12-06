@@ -10,19 +10,15 @@ const largeStudyText = Array.from(
 ).join(' ');
 
 describe('large-text generation batching', () => {
-  it('keeps model prompts bounded while distributing questions across the document', () => {
-    const tasks = createGenerationTasks(largeStudyText, 10, 10);
+  it('keeps model prompts bounded while distributing every question across the document', () => {
+    const ten = createGenerationTasks(largeStudyText, 10, 10);
+    expect(ten).toHaveLength(2);
+    expect(ten.reduce((total, task) => total + task.count, 0)).toBe(10);
+    expect(ten.every(task => task.chunk.length <= MAX_GENERATION_CHUNK_SIZE)).toBe(true);
+    expect(ten[0].chunk).not.toBe(ten[1].chunk);
 
-    expect(tasks).toHaveLength(2);
-    expect(tasks.reduce((total, task) => total + task.count, 0)).toBe(10);
-    expect(tasks.every(task => task.chunk.length <= MAX_GENERATION_CHUNK_SIZE)).toBe(true);
-    expect(tasks[0].chunk).not.toBe(tasks[1].chunk);
-  });
-
-  it('reduces a 50-question quiz to five provider batches', () => {
-    const tasks = createGenerationTasks(largeStudyText, 50, 10);
-
-    expect(tasks).toHaveLength(5);
-    expect(tasks.reduce((total, task) => total + task.count, 0)).toBe(50);
+    const fifty = createGenerationTasks(largeStudyText, 50, 10);
+    expect(fifty).toHaveLength(5);
+    expect(fifty.reduce((total, task) => total + task.count, 0)).toBe(50);
   });
 });

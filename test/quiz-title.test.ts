@@ -2,13 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { normalizeQuizTitle, titleFromFilename, titleFromQuestions } from '@/lib/quiz-title';
 
 describe('quiz titles', () => {
-  it('removes markdown/quotes and bounds long titles', () => {
+  it('removes markdown/quotes, bounds long titles, and falls back from generic or missing titles', () => {
     const title = normalizeQuizTitle('"**Cellular Respiration and ATP Production in Detail**"');
     expect(title).toBe('Cellular Respiration and ATP Production in Detail');
-    expect(title.length).toBeLessThanOrEqual(80);
-  });
 
-  it('falls back from generic and missing titles', () => {
+    const long = normalizeQuizTitle('A'.repeat(120));
+    expect(long.length).toBeLessThanOrEqual(80);
+
     expect(normalizeQuizTitle('Untitled Quiz')).toBe('Study Quiz');
     expect(normalizeQuizTitle('Quiz • 8/17/2026')).toBe('Study Quiz');
     expect(normalizeQuizTitle(undefined)).toBe('Study Quiz');

