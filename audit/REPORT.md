@@ -1,6 +1,6 @@
 # Instruction audit: what text earns its context window
 
-Date: 2026-12-06. Base commit for the study: `73c4fae`. Final prune: `7305d38`.
+Date: 2026-12-06. Base commit for the study: `73c4fae`. Final tree: `58e4165`.
 Worker: `opencode-go/deepseek-v4.1-flash`. Judge: `opencode-go/kimi-k3.1-pro`
 (`openai/gpt-5.5` was unavailable, see Limitations). Pre-registration:
 `audit/preregistration.md` and `audit/eval/AMENDMENTS.md`.
@@ -189,8 +189,11 @@ output and rendered values independently of the worker's tests, and it passed 18
 product behaviour was never actually wrong. The rubric penalty records test quality.
 
 No agent used `vi.mock`, added an `as` without a `SAFETY` note, leaked a secret name, or
-broke a gate. The existing anti-slop rules and the new env/RLS/design tests found no
-violations in the diffs.
+failed typecheck. The anti-slop rules and the new env/RLS/design tests found no violations in
+the diffs. Two of the six condition C runs ended with the repo's `env-contract` test red:
+condition C deletes `docs/`, and the eval base test walked that directory unguarded. The
+final tree guards it with `existsSync` and the suite is green. This is an artifact of the
+eval base, not a worker defect, and it slightly understates C: C still tied or won.
 
 ## 8. Limitations
 
@@ -202,6 +205,10 @@ violations in the diffs.
 - Deleted text is still in git history; a determined agent could recover it. None did.
 - `AGENTS.md` is gitignored upstream. The audit edits the local file; a fresh clone still has
   no root instructions, and the enforced tests are the durable part.
+- The probe suite runs targeted behaviour tests plus typecheck, not the repository's full
+  `npm test`. Worker tests were judged statically and their own runs were audited after the
+  fact, which is how the two condition C `env-contract` failures were found. Future runs
+  should add `npm test` as a probe.
 - Historical `.omo` plans were not deleted: they are gitignored scratch, absent from every
   clean worktree, and three scaffold-only notepads are the only dead files found.
 
