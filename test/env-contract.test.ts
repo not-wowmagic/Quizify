@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -78,7 +78,7 @@ describe('environment contract', () => {
     const files = [
       ENV_EXAMPLE,
       ...walkFiles(SRC, null),
-      ...walkFiles(DOCS, null),
+      ...(existsSync(DOCS) ? walkFiles(DOCS, null) : []),
     ];
     const offenders: string[] = [];
     for (const file of files) {
