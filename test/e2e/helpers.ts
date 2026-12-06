@@ -5,27 +5,11 @@
 // that mock so tests can answer deterministically.
 import { expect, type Locator, type Page, type Request } from '@playwright/test';
 
+import { MATCHING_PAIRS, STANDARD_ANSWERS } from '../../src/lib/e2e-fixtures';
+
+export { MATCHING_PAIRS, STANDARD_ANSWERS };
+
 export const LECTURE = `Photosynthesis is the process by which green plants, algae, and some bacteria convert light energy into chemical energy. This process takes place in the chloroplast, an organelle that contains the pigment chlorophyll. Chlorophyll absorbs light, mainly in the blue and red wavelengths, and reflects green light, which is why plants look green. The light-dependent reactions occur on the thylakoid membrane and produce ATP and NADPH. These energy carriers then drive the Calvin cycle, which fixes carbon dioxide into glucose in the stroma. Oxygen is released as a byproduct of water splitting during the light reactions. Photosynthesis is the foundation of nearly every food chain on Earth because it produces both food and oxygen for other organisms to use.`;
-
-// Mirrors MOCK_MATCHING in src/ai/llm.ts (premise -> correct response).
-export const MATCHING_PAIRS = [
-  ['Light-dependent reactions', 'Thylakoid membrane'],
-  ['Calvin cycle', 'Stroma'],
-  ['Water splitting', 'Photosystem II'],
-  ['Glucose synthesis', 'RuBisCO'],
-] as const;
-
-// Mirrors MOCK_STANDARD in src/ai/llm.ts (question -> correct option text).
-export const STANDARD_ANSWERS = {
-  'Which organelle is responsible for photosynthesis?': 'Chloroplast',
-  'What is the main pigment that captures light energy in plants?': 'Chlorophyll',
-  'The Calvin cycle produces which molecule?': 'Glucose',
-  'True or False: Photosynthesis converts light energy into chemical energy.': 'True',
-  'Which gas do plants absorb from the atmosphere for photosynthesis?': 'Carbon dioxide',
-  'Where do the light-dependent reactions take place?': 'Thylakoid membrane',
-  'Which molecule carries energy from the light reactions to the Calvin cycle?': 'ATP and NADPH',
-  'What happens to oxygen produced during photosynthesis?': 'Released as a byproduct',
-} as const satisfies Record<string, string>;
 
 export async function gotoHome(page: Page): Promise<void> {
   await page.goto('/');
