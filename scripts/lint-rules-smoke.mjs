@@ -16,6 +16,8 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const FIXTURE_DIR = mkdtempSync(path.join(os.tmpdir(), 'quizify-lint-rules-'));
 const VIOLATING = path.join(FIXTURE_DIR, 'violating.tsx');
 const CLEAN = path.join(FIXTURE_DIR, 'clean.tsx');
+const WEAK_TEST = path.join(FIXTURE_DIR, 'weak.test.ts');
+const CLEAN_TEST = path.join(FIXTURE_DIR, 'clean.test.ts');
 
 const EM_DASH = String.fromCharCode(0x2014);
 
@@ -29,6 +31,16 @@ const VIOLATING_SOURCE =
 const CLEAN_SOURCE = `export function Good() {
   return <p className="bg-card text-foreground">Calm copy</p>;
 }
+`;
+
+const WEAK_TEST_SOURCE = `const text = 'Score 75%';
+if (!text.includes('x')) throw new Error('unreachable');
+expect(text).toContain('5');
+`;
+
+const CLEAN_TEST_SOURCE = `const text = 'Score 75%';
+if (!text.includes('75%')) throw new Error('unreachable');
+expect(text).toContain('75%');
 `;
 
 function runOxlint(file) {
@@ -57,6 +69,8 @@ function check(label, condition, detail) {
 try {
   writeFileSync(VIOLATING, VIOLATING_SOURCE, 'utf8');
   writeFileSync(CLEAN, CLEAN_SOURCE, 'utf8');
+  writeFileSync(WEAK_TEST, WEAK_TEST_SOURCE, 'utf8');
+  writeFileSync(CLEAN_TEST, CLEAN_TEST_SOURCE, 'utf8');
 
   const violating = runOxlint(VIOLATING);
   check(
@@ -78,6 +92,17 @@ try {
 
   const clean = runOxlint(CLEAN);
   check('clean fixture passes lint', clean.status === 0, clean.output.trim());
+
+  const weak = runOxlint(WEAK_TEST);
+  check('weak test fixture fails lint', weak.status !== 0, `exit ${weak.status}`);
+  check(
+    'no-vacuous-string-assertion fired',
+    weak.output.includes('no-vacuous-string-assertion'),
+    weak.output.trim(),
+  );
+
+  const cleanTest = runOxlint(CLEAN_TEST);
+  check('clean test passes lint', cleanTest.status === 0, cleanTest.output.trim());
 } finally {
   rmSync(FIXTURE_DIR, { recursive: true, force: true });
 }

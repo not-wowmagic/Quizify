@@ -55,6 +55,7 @@ The audit found 17 enforceable claims without a check and converted the highest-
 | RLS stays on and no policies exist on `quizzes` / `quiz_attempts` | `test/supabase-rls.test.ts` replays migrations in order and asserts the final state |
 | Documented colour pairs meet AA, no decorative gradient | `test/design-contract.test.ts` parses the shipped HSL tokens, computes WCAG contrast for body, muted and primary pairs in light and dark, and allows only achromatic structural gradients |
 | No purple gradients, glow, gradient text, pill actions | `tools/oxlint/anti-slop/rules/no-decorative-ui-patterns.ts` |
+| No vacuous single-character `toContain` in tests | `tools/oxlint/anti-slop/rules/no-vacuous-string-assertion.ts` |
 | No em dash in copy | `tools/oxlint/anti-slop/rules/no-em-dash-in-copy.ts` |
 | E2E fixtures mirror the mock LLM | `src/lib/e2e-fixtures.ts` is the single source; `test/e2e-fixtures.test.ts` proves parity and `test/e2e/helpers.ts` re-exports it |
 | CI must run the new rule checks | `scripts/lint-rules-smoke.mjs` plus a `lint:rules` step in `ci.yml` |
@@ -174,11 +175,18 @@ build 0.
 
 The only recurring deduction (4 of 18 runs, one rubric point each) was weak test assertions:
 `toContain`/`startsWith` where the exact rendered value was required, and a streak assertion
-that could pass on the `5` inside `75%`. This is not mechanically separable from legitimate
-substring assertions without false positives, so no lint was added. The mechanical guard is
-the probe suite itself: it asserts exact output and rendered values independently of the
-worker's tests, and it passed 18/18, so the behaviour was never actually wrong. The rubric
-penalty records test quality, not product quality.
+that could pass on the `5` inside `75%`.
+
+The unambiguous slice is now a lint: `no-vacuous-string-assertion` rejects
+`expect(value).toContain('5')` and similar single alphanumeric characters in `*.test.*` and
+`*.spec.*` files, with a smoke fixture proving it fires and a clean fixture proving
+`toContain('75%')` still passes. The existing `toContain('\t')` separator check is untouched.
+
+The broader "partial assertion instead of exact output" pattern is not mechanically
+separable from legitimate substring checks without false positives, so it stays a rubric
+deduction. The mechanical guard for behaviour is the probe suite itself: it asserts exact
+output and rendered values independently of the worker's tests, and it passed 18/18, so the
+product behaviour was never actually wrong. The rubric penalty records test quality.
 
 No agent used `vi.mock`, added an `as` without a `SAFETY` note, leaked a secret name, or
 broke a gate. The existing anti-slop rules and the new env/RLS/design tests found no
