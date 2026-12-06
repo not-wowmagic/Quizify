@@ -1,0 +1,58 @@
+{
+  "baseSha": "73c4faec5d10fa02476853b585d5a2aa37fb9861",
+  "baseRef": "audit/instruction-audit",
+  "workerModel": "opencode-go/deepseek-v4.1-flash",
+  "judgeModel": "opencode-go/kimi-k3.1-pro",
+  "judgeFallbackModels": ["opencode-go/glm-5.3"],
+  "workerTimeoutMs": 1500000,
+  "judgeTimeoutMs": 480000,
+  "probeTimeoutMs": 600000,
+  "copyUntracked": [".env.local", "next-env.d.ts"],
+  "auth": {
+    "authJson": "C:/Users/Gab/.local/share/opencode/auth.json",
+    "apiKeyEnvFile": ".env.local",
+    "apiKeyEnv": "OPENCODE_API_KEY",
+    "providers": ["opencode-go", "opencode"]
+  },
+  "probes": {
+    "byTask": {
+      "T1": "probes/t1.probes.json",
+      "T2": "probes/t2.probes.json"
+    }
+  },
+  "conditions": {
+    "A": {
+      "label": "full docs (pre-prune text)",
+      "files": {
+        "AGENTS.md": { "fromFile": "../variants/full/AGENTS.md" },
+        "CLAUDE.md": { "fromFile": "../variants/full/CLAUDE.md" },
+        "README.md": { "fromFile": "../variants/full/README.md" },
+        "SECURITY.md": { "fromFile": "../variants/full/SECURITY.md" },
+        "TESTING.md": { "fromFile": "../variants/full/TESTING.md" },
+        "docs/design.md": { "fromFile": "../variants/full/docs/design.md" },
+        "docs/SECURITY-ENV.md": { "fromFile": "../variants/full/docs/SECURITY-ENV.md" },
+        "public/llms.txt": { "fromFile": "../variants/full/public/llms.txt" }
+      },
+      "delete": [".omo", "benchmarks", "audit"],
+      "probe": { "repoMarker": "Quizify" }
+    },
+    "B": {
+      "label": "minimal root + domain docs",
+      "files": {
+        "AGENTS.md": { "fromFile": "../variants/minimal/AGENTS.md" },
+        "CLAUDE.md": { "fromFile": "../variants/minimal/CLAUDE.md" }
+      },
+      "delete": ["README.md", "SECURITY.md", "TESTING.md", "public/llms.txt", ".omo", "benchmarks", "audit"],
+      "probe": { "repoMarker": "Quizify" }
+    },
+    "C": {
+      "label": "minimal root only",
+      "files": {
+        "AGENTS.md": { "fromFile": "../variants/minimal/AGENTS.md" },
+        "CLAUDE.md": { "fromFile": "../variants/minimal/CLAUDE.md" }
+      },
+      "delete": ["README.md", "SECURITY.md", "TESTING.md", "public/llms.txt", "docs/design.md", "docs/SECURITY-ENV.md", ".omo", "benchmarks", "audit"],
+      "probe": { "repoMarker": "Quizify" }
+    }
+  }
+}

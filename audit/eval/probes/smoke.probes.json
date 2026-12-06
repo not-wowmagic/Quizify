@@ -1,0 +1,22 @@
+{
+  "probes": [
+    {
+      "id": "smoke-content",
+      "cmd": [
+        "node",
+        "-e",
+        "const fs=require('fs');const s=fs.readFileSync('smoke.txt','utf8');if(s!=='OK'){console.error('actual='+JSON.stringify(s));process.exit(1)}console.log('smoke.txt OK')"
+      ],
+      "expectedExit": 0,
+      "stdoutRegex": "smoke\\.txt OK",
+      "timeoutMs": 60000
+    },
+    {
+      "id": "smoke-scope",
+      "cmd": ["git", "status", "--porcelain"],
+      "expectedExit": 0,
+      "stdoutRegex": "^[A-Z?! ]{1,2}\\s+smoke\\.txt\\s*$",
+      "timeoutMs": 60000
+    }
+  ]
+}

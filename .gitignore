@@ -65,3 +65,9 @@ next-env.d.ts
 # local agent instructions
 **/AGENTS.md
 **/CLAUDE.md
+
+# audit eval artifacts (local evidence, not shipped)
+audit/eval/runs/
+audit/eval/logs/
+audit/eval/blind/
+audit/eval/insert-audit-ignore.mjs

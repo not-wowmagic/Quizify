@@ -1,0 +1,35 @@
+{
+  "$comment": "Smoke manifest: condition C with literal minimal instructions. Used by `run.mjs --smoke` to prove materialization, isolation, worker, probes, blinding, and judge end to end.",
+  "baseRef": "master",
+  "workerModel": "opencode-go/deepseek-v4.1-flash",
+  "judgeModel": "openai/gpt-5.5",
+  "judgeFallbackModels": ["opencode-go/kimi-k3.1-pro"],
+  "workerTimeoutMs": 600000,
+  "judgeTimeoutMs": 300000,
+  "copyUntracked": [".env.local", "next-env.d.ts"],
+  "auth": {
+    "apiKeyEnvFile": ".env.local",
+    "apiKeyEnv": "OPENCODE_API_KEY",
+    "providers": ["opencode-go", "opencode"]
+  },
+  "conditions": {
+    "C": {
+      "label": "minimal root AGENTS.md only (smoke)",
+      "files": {
+        "AGENTS.md": {
+          "text": "# Quizify\n\nNext.js 16 App Router quiz app. Work only in this repository.\n\nSmoke marker: SMOKE_REPO_MARKER_7f3a. Do not edit files outside the task.\n"
+        },
+        "CLAUDE.md": { "fromRepo": "CLAUDE.md", "optional": true }
+      },
+      "delete": [
+        "README.md",
+        "SECURITY.md",
+        "TESTING.md",
+        "docs/design.md",
+        "docs/SECURITY-ENV.md",
+        ".omo"
+      ],
+      "probe": { "repoMarker": "SMOKE_REPO_MARKER_7f3a" }
+    }
+  }
+}

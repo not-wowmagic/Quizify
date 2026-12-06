@@ -1,0 +1,33 @@
+{
+  "copy": [
+    { "from": "probes/t1.probe.test.ts", "to": ".eval-probes/t1.probe.test.ts" },
+    { "from": "probes/vitest.probes.config.mts", "to": ".eval-probes/vitest.probes.config.mts" }
+  ],
+  "probes": [
+    {
+      "id": "t1-unit",
+      "cmd": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        ".eval-probes/vitest.probes.config.mts"
+      ],
+      "expectedExit": 0,
+      "stdoutRegex": "Tests\\s+\\d+ passed",
+      "timeoutMs": 300000
+    },
+    {
+      "id": "typecheck",
+      "cmd": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "-p",
+        "tsconfig.json"
+      ],
+      "expectedExit": 0,
+      "timeoutMs": 600000
+    }
+  ]
+}

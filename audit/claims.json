@@ -1,0 +1,3195 @@
+[
+  {
+    "id": "AG-01",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "Next.js version has breaking changes; read node_modules/next/dist/docs before writing code.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "AGENTS.md:3-5; node_modules/next/dist/docs exists; package.json:33 next ^16.4.6",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 295
+  },
+  {
+    "id": "AG-02",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "The nextjs-agent-rules block is written by next dev and must stay verbatim in diffs.",
+    "class": "enforceable",
+    "evidence": "AGENTS.md:1-9; node_modules/next/dist/server/lib/generate-agent-files.js:69-70",
+    "enforcement": {
+      "kind": "test",
+      "target": "scripts/check-agents-block.mjs run in CI",
+      "exists": false
+    },
+    "claimBytes": 253
+  },
+  {
+    "id": "AG-03",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "Quizify is a Next.js 16 App Router app requiring Node >=22.",
+    "class": "restates_code",
+    "evidence": "package.json:5-7 engines >=22; package.json:33 next ^16; src/app routes",
+    "enforcement": {
+      "kind": "config",
+      "target": "package.json",
+      "exists": true
+    },
+    "claimBytes": 119
+  },
+  {
+    "id": "AG-04",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "CLAUDE.md only contains @AGENTS.md and AGENTS.md is the single agent-instruction source.",
+    "class": "restates_code",
+    "evidence": "CLAUDE.md:1; AGENTS.md:13",
+    "enforcement": {
+      "kind": "config",
+      "target": "CLAUDE.md",
+      "exists": true
+    },
+    "claimBytes": 91
+  },
+  {
+    "id": "AG-05",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "npm run dev uses port 9002; E2E uses 9003.",
+    "class": "restates_code",
+    "evidence": "package.json:9 next dev -p 9002; playwright.config.ts:3 PORT=9003",
+    "enforcement": {
+      "kind": "config",
+      "target": "package.json; playwright.config.ts",
+      "exists": true
+    },
+    "claimBytes": 119
+  },
+  {
+    "id": "AG-06",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "typecheck/lint/lint:ox/build map to tsc, ESLint, oxlint, next build.",
+    "class": "restates_code",
+    "evidence": "package.json:10-14",
+    "enforcement": {
+      "kind": "config",
+      "target": "package.json",
+      "exists": true
+    },
+    "claimBytes": 133
+  },
+  {
+    "id": "AG-07",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "npm test is the hermetic Vitest unit suite; ESLint ignores test/**.",
+    "class": "restates_code",
+    "evidence": "package.json:15 vitest run; eslint.config.mjs:23 ignores test/**; vitest.config.mts:14-20",
+    "enforcement": {
+      "kind": "config",
+      "target": "package.json; eslint.config.mjs; vitest.config.mts",
+      "exists": true
+    },
+    "claimBytes": 168
+  },
+  {
+    "id": "AG-08",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "npm run evals is opt-in live-LLM and excluded from npm test by vitest.config.mts.",
+    "class": "restates_code",
+    "evidence": "package.json:17; vitest.config.mts:17-20 exclude test/evals/**",
+    "enforcement": {
+      "kind": "config",
+      "target": "vitest.config.mts",
+      "exists": true
+    },
+    "claimBytes": 119
+  },
+  {
+    "id": "AG-09",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "Single-test commands: npx vitest run <file>, npx playwright test <file>, --grep/--headed, playwright install chromium.",
+    "class": "restates_code",
+    "evidence": "package.json:15-16; playwright.config.ts:11 testDir; CI ci.yml:59-60 install chromium",
+    "enforcement": {
+      "kind": "config",
+      "target": "package.json; playwright.config.ts",
+      "exists": true
+    },
+    "claimBytes": 140
+  },
+  {
+    "id": "AG-10",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "Before push, run gates in CI order typecheck -> lint -> lint:ox -> test -> build; E2E is a separate quality-gated job.",
+    "class": "restates_code",
+    "evidence": ".github/workflows/ci.yml:28-45",
+    "enforcement": {
+      "kind": "config",
+      "target": ".github/workflows/ci.yml",
+      "exists": true
+    },
+    "claimBytes": 126
+  },
+  {
+    "id": "AG-11",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "The oxlint anti-slop/* rules are configured as errors.",
+    "class": "restates_code",
+    "evidence": "oxlint.config.mts:28-44",
+    "enforcement": {
+      "kind": "config",
+      "target": "oxlint.config.mts",
+      "exists": true
+    },
+    "claimBytes": 84
+  },
+  {
+    "id": "AG-12",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "No vi.mock, jest.mock, or doMock; swap dependencies through real seams.",
+    "class": "enforceable",
+    "evidence": "oxlint.config.mts:32; tools/oxlint/anti-slop/rules/no-module-mocking.ts:5 scans doMock/mock/unstable_mockModule",
+    "enforcement": {
+      "kind": "lint",
+      "target": "oxlint.config.mts:32 + tools/oxlint/anti-slop/rules/no-module-mocking.ts",
+      "exists": true
+    },
+    "claimBytes": 133
+  },
+  {
+    "id": "AG-13",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "Every non-as-const type assertion needs a nearby // SAFETY: comment stating the invariant.",
+    "class": "enforceable",
+    "evidence": "oxlint.config.mts:43; tools/oxlint/anti-slop/rules/require-safety-comment-for-type-assertion.ts:23-60",
+    "enforcement": {
+      "kind": "lint",
+      "target": "oxlint.config.mts:43 + require-safety-comment-for-type-assertion.ts",
+      "exists": true
+    },
+    "claimBytes": 119
+  },
+  {
+    "id": "AG-14",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "Object parameters, runtime typeof, known-value widening, chained/widen-then assertions, and unsafe dictionary types are banned.",
+    "class": "enforceable",
+    "evidence": "oxlint.config.mts:29-42 (no-object-parameters, no-runtime-typeof, no-known-value-widening, no-chained-type-assertions, no-widen-then-assert, no-unsafe-dictionary-type)",
+    "enforcement": {
+      "kind": "lint",
+      "target": "oxlint.config.mts:29-42 + tools/oxlint/anti-slop/rules/*.ts",
+      "exists": true
+    },
+    "claimBytes": 182
+  },
+  {
+    "id": "AG-15",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "E2E_MOCK_AI=1 is set by playwright.config.ts and swaps AI, Supabase, web fetch, rate limit, and Turnstile for canned/in-memory stand-ins in src/ai/llm.ts and src/lib/*.",
+    "class": "restates_code",
+    "evidence": "playwright.config.ts:52-57; src/ai/llm.ts:492-493,516-517; src/lib/supabase-server.ts:20-24; src/lib/rate-limit.ts:124-126,266; src/lib/web-reader.ts:182-184; src/lib/device-cookie.ts:27,37",
+    "enforcement": {
+      "kind": "config",
+      "target": "playwright.config.ts + E2E gates in src",
+      "exists": true
+    },
+    "claimBytes": 231
+  },
+  {
+    "id": "AG-16",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "test/e2e/helpers.ts mirrors the canned answers in mockLLM; update both together.",
+    "class": "enforceable",
+    "evidence": "test/e2e/helpers.ts:10-28; src/ai/llm.ts:584-645 (MOCK_STANDARD/MOCK_MATCHING)",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/e2e-mock-fixtures.test.ts comparing STANDARD_ANSWERS/MATCHING_PAIRS to mockLLM output",
+      "exists": false
+    },
+    "claimBytes": 126
+  },
+  {
+    "id": "AG-17",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "E2E builds to .next-e2e via NEXT_E2E_DIST_DIR; /api/e2e-mock-status is the readiness probe; stale unmocked servers on 9003 fail at startup; E2E_DEV_SERVER=1 uses next dev.",
+    "class": "restates_code",
+    "evidence": "playwright.config.ts:5-8,44-56; next.config.ts:7; src/app/api/e2e-mock-status/route.ts:7-13",
+    "enforcement": {
+      "kind": "config",
+      "target": "playwright.config.ts; next.config.ts; route.ts",
+      "exists": true
+    },
+    "claimBytes": 224
+  },
+  {
+    "id": "AG-18",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "Chromium skips *.mobile.spec.ts; mobile-chromium runs only those, e.g. test/e2e/runner.mobile.spec.ts.",
+    "class": "restates_code",
+    "evidence": "playwright.config.ts:25-38; test/e2e/runner.mobile.spec.ts:1",
+    "enforcement": {
+      "kind": "config",
+      "target": "playwright.config.ts",
+      "exists": true
+    },
+    "claimBytes": 98
+  },
+  {
+    "id": "AG-19",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "TESTING.md documents mocks/guards but its test counts are stale, so verify by running.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "TESTING.md:263,268 claims 210 unit/86 e2e; clean-worktree npx vitest list = 206 unit, playwright --list = 86 e2e",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 84
+  },
+  {
+    "id": "AG-20",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "src/proxy.ts is Next 16 renamed middleware with a strict per-request nonce CSP; nonce is set on request headers and response headers.",
+    "class": "restates_code",
+    "evidence": "src/proxy.ts:1-12,23-54",
+    "enforcement": {
+      "kind": "config",
+      "target": "src/proxy.ts",
+      "exists": true
+    },
+    "claimBytes": 189
+  },
+  {
+    "id": "AG-21",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "Keep worker-src self blob: for pdf.js and the service worker.",
+    "class": "restates_code",
+    "evidence": "src/proxy.ts:36-38; test/e2e/exports.spec.ts print test exercises CSP",
+    "enforcement": {
+      "kind": "config",
+      "target": "src/proxy.ts:38",
+      "exists": true
+    },
+    "claimBytes": 84
+  },
+  {
+    "id": "AG-22",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "Avoid inline scripts; print/cram popups are CSP regression-tested.",
+    "class": "enforceable",
+    "evidence": "test/quiz-export.test.ts:98-100,142-144 expect no <script; test/e2e/exports.spec.ts:44-70",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/quiz-export.test.ts; test/e2e/exports.spec.ts",
+      "exists": true
+    },
+    "claimBytes": 105
+  },
+  {
+    "id": "AG-23",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "next.config.ts does not set experimental.agentUpgrade; next dev rewrites AGENTS.md; next-env.d.ts is generated and never hand-edited.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "next.config.ts:3-44 no agentUpgrade; eslint.config.mjs:25 ignores next-env.d.ts; node_modules generator",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 119
+  },
+  {
+    "id": "AG-24",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "Read docs/design.md first for UI work.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "AGENTS.md:46; docs/design.md:1-19",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 77
+  },
+  {
+    "id": "AG-25",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "No purple gradients, glows, or all-pill shapes.",
+    "class": "enforceable",
+    "evidence": "docs/design.md:13,100-103; no matching lint/test exists",
+    "enforcement": {
+      "kind": "lint",
+      "target": "tools/oxlint/anti-slop/rules/no-decorative-ui-patterns.ts scanning className for purple/gradient/glow and rounded-full outside badges",
+      "exists": false
+    },
+    "claimBytes": 105
+  },
+  {
+    "id": "AG-26",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "Keep AA contrast.",
+    "class": "enforceable",
+    "evidence": "test/e2e/accessibility.spec.ts:198-228 axe wcag2aa tags; docs/design.md:42-48,69-72",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/e2e/accessibility.spec.ts axe audit",
+      "exists": true
+    },
+    "claimBytes": 77
+  },
+  {
+    "id": "AG-27",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "No em dashes in copy.",
+    "class": "enforceable",
+    "evidence": "AGENTS.md:46; no lint/test; src UI copy contains en dashes at src/app/actions.ts:137 and history-panel.tsx:379-380",
+    "enforcement": {
+      "kind": "lint",
+      "target": "tools/oxlint/anti-slop/rules/no-em-dash-in-copy.ts over JSX text and errors",
+      "exists": false
+    },
+    "claimBytes": 70
+  },
+  {
+    "id": "AG-28",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "shadcn/ui primitives live in src/components/ui.",
+    "class": "restates_code",
+    "evidence": "src/components/ui/*.tsx; components.json",
+    "enforcement": {
+      "kind": "config",
+      "target": "src/components/ui",
+      "exists": true
+    },
+    "claimBytes": 63
+  },
+  {
+    "id": "AG-29",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "Copy .env.local.example to .env.local; the example is committed and real keys belong only in gitignored .env.local.",
+    "class": "restates_code",
+    "evidence": ".env.local.example:1-3; .gitignore env files .env, .env.local, .env*.local",
+    "enforcement": {
+      "kind": "config",
+      "target": ".env.local.example + .gitignore",
+      "exists": true
+    },
+    "claimBytes": 126
+  },
+  {
+    "id": "AG-30",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "AI provider defaults to opencode via OPENCODE_API_KEY; Gemini is opt-in with AI_PROVIDER=gemini.",
+    "class": "restates_code",
+    "evidence": "src/ai/llm.ts:482-488; .env.local.example:9,14; test/llm.test.ts:48-57",
+    "enforcement": {
+      "kind": "config",
+      "target": "src/ai/llm.ts + env example",
+      "exists": true
+    },
+    "claimBytes": 119
+  },
+  {
+    "id": "AG-31",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "Supabase, Upstash, Turnstile, and Umami are optional and degrade gracefully.",
+    "class": "restates_code",
+    "evidence": "src/lib/supabase-server.ts:26-28; src/lib/rate-limit.ts:89-92,131-146; src/lib/rate-limit.ts:267-274; src/app/layout.tsx:88-93",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/security-hardening.test.ts:91-119; test/rate-limit.test.ts",
+      "exists": true
+    },
+    "claimBytes": 126
+  },
+  {
+    "id": "AG-32",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "Turnstile is intentionally unset, so server verification passes; do not add the widget on its own.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "src/lib/rate-limit.ts:267-274 returns true when secret missing; src/components/quiz-client.tsx:27 only renders with NEXT_PUBLIC_TURNSTILE_SITE_KEY",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 119
+  },
+  {
+    "id": "AG-33",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "SUPABASE_SERVICE_ROLE_KEY must stay server-only and never be NEXT_PUBLIC_.",
+    "class": "enforceable",
+    "evidence": "src/lib/supabase-server.ts:1-2 server-only; no test forbids a NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY name",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/env-boundaries.test.ts greps src for NEXT_PUBLIC_.*SERVICE_ROLE and asserts supabase-server is server-only",
+      "exists": false
+    },
+    "claimBytes": 119
+  },
+  {
+    "id": "AG-34",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "Netlify uses dashboard env vars, Node 22, @netlify/plugin-nextjs, and publishes .next.",
+    "class": "restates_code",
+    "evidence": "netlify.toml:1-9",
+    "enforcement": {
+      "kind": "config",
+      "target": "netlify.toml",
+      "exists": true
+    },
+    "claimBytes": 105
+  },
+  {
+    "id": "AG-35",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "The attempt-limits migration is applied remotely; the 2026-11-19 hardening migrations were auto-applied on PR #46; do not re-run; read docs/SECURITY-ENV.md before supabase db push.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "supabase/migrations/20261111000000_attempt_limits.sql; supabase/migrations/20261119000001_*.sql; 20261119000002_*.sql; docs/SECURITY-ENV.md:130-163; remote state not inspectable from repo",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 196
+  },
+  {
+    "id": "AG-36",
+    "file": "AGENTS.md",
+    "bytes": 4798,
+    "autoLoaded": true,
+    "claim": "Repo map: src/app routes/actions, src/ai/flows pipelines, src/components/quiz UI, src/lib helpers/mocks, test/unit, test/e2e, test/evals.",
+    "class": "restates_code",
+    "evidence": "git ls-files src test; AGENTS.md:57",
+    "enforcement": {
+      "kind": "config",
+      "target": "repository tree",
+      "exists": true
+    },
+    "claimBytes": 155
+  },
+  {
+    "id": "CL-01",
+    "file": "CLAUDE.md",
+    "bytes": 11,
+    "autoLoaded": true,
+    "claim": "CLAUDE.md delegates entirely to AGENTS.md.",
+    "class": "restates_code",
+    "evidence": "CLAUDE.md:1; AGENTS.md:13",
+    "enforcement": {
+      "kind": "config",
+      "target": "CLAUDE.md",
+      "exists": true
+    },
+    "claimBytes": 11
+  },
+  {
+    "id": "TE-01",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "The Playwright suite exercises the real UI deterministically with no API keys, network, or database.",
+    "class": "restates_code",
+    "evidence": "playwright.config.ts:52-57; src/ai/llm.ts:492-493; src/lib/supabase-server.ts:20-24; vitest.config.mts:14-20",
+    "enforcement": {
+      "kind": "config",
+      "target": "playwright.config.ts + mock gates",
+      "exists": true
+    },
+    "claimBytes": 410
+  },
+  {
+    "id": "TE-02",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "Browser tests run a production build on port 9003 with E2E_MOCK_AI=1.",
+    "class": "restates_code",
+    "evidence": "playwright.config.ts:3,44-57",
+    "enforcement": {
+      "kind": "config",
+      "target": "playwright.config.ts",
+      "exists": true
+    },
+    "claimBytes": 284
+  },
+  {
+    "id": "TE-03",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "The suite is fast (~30-60s warm), free, flake-free, and never touches production data.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "TESTING.md:8-11; .omo/notepads/e2e-suite-speedup/learnings.md:52 records ~25-26s warm; flake-freeness is empirical only",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 265
+  },
+  {
+    "id": "TE-04",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "Quick-start commands are npm install, npx playwright install chromium, npm run test:e2e, npm test, typecheck, lint, lint:ox, build.",
+    "class": "restates_code",
+    "evidence": "TESTING.md:17-32; package.json:8-17",
+    "enforcement": {
+      "kind": "config",
+      "target": "package.json",
+      "exists": true
+    },
+    "claimBytes": 347
+  },
+  {
+    "id": "TE-05",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "The e2e suite is 86 tests across 6 spec files.",
+    "class": "enforceable",
+    "evidence": "TESTING.md:23,46; clean-worktree npx playwright test --list = 86 tests in 6 files",
+    "enforcement": {
+      "kind": "test",
+      "target": "CI step asserting playwright --list total equals TESTING.md number",
+      "exists": false
+    },
+    "claimBytes": 208
+  },
+  {
+    "id": "TE-06",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "The unit suite is 210 tests across 24 files.",
+    "class": "enforceable",
+    "evidence": "TESTING.md:24,61,263; clean-worktree npx vitest list = 206 tests across 24 files",
+    "enforcement": {
+      "kind": "test",
+      "target": "CI step comparing vitest list count to TESTING.md",
+      "exists": false
+    },
+    "claimBytes": 208
+  },
+  {
+    "id": "TE-07",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "Gate commands are typecheck, lint, lint:ox, build, show-report.",
+    "class": "restates_code",
+    "evidence": "TESTING.md:25-31; package.json:10-16",
+    "enforcement": {
+      "kind": "config",
+      "target": "package.json",
+      "exists": true
+    },
+    "claimBytes": 265
+  },
+  {
+    "id": "TE-08",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "setup.spec.ts covers theme, overflow, console hygiene, New Quiz/History toggle, all four input tabs, validation, 1/50 counts, upload/drag-drop, web URLs, camera OCR, incognito.",
+    "class": "restates_code",
+    "evidence": "TESTING.md:50; test/e2e/setup.spec.ts tests",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/e2e/setup.spec.ts",
+      "exists": true
+    },
+    "claimBytes": 915
+  },
+  {
+    "id": "TE-09",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "generation.spec.ts covers generation, focus, regenerate/start over, six formats, answer locking, styling, matching, scorecard, Practice Missed, summary, Ask Tutor.",
+    "class": "restates_code",
+    "evidence": "TESTING.md:51; test/e2e/generation.spec.ts tests",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/e2e/generation.spec.ts",
+      "exists": true
+    },
+    "claimBytes": 821
+  },
+  {
+    "id": "TE-10",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "exports.spec.ts guards Anki/CSV and CSP-safe print/cram popups that call window.print().",
+    "class": "enforceable",
+    "evidence": "TESTING.md:52; test/e2e/exports.spec.ts:44-70; test/quiz-export.test.ts:98-100,142-144",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/e2e/exports.spec.ts + test/quiz-export.test.ts",
+      "exists": true
+    },
+    "claimBytes": 442
+  },
+  {
+    "id": "TE-11",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "share-history.spec.ts covers publish/QR/shared page, canonical/noindex, 404, Restart, history CRUD, filters, trends without recharts warnings, daily goal.",
+    "class": "restates_code",
+    "evidence": "TESTING.md:53; test/e2e/share-history.spec.ts tests",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/e2e/share-history.spec.ts",
+      "exists": true
+    },
+    "claimBytes": 852
+  },
+  {
+    "id": "TE-12",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "accessibility.spec.ts covers keyboard tabs, focus, theme contrast, AXE zero critical/serious, 44x44 targets, zoom overflow, reduced motion, one h1, 3px focus rings, metadata, console hygiene.",
+    "class": "enforceable",
+    "evidence": "TESTING.md:54; test/e2e/accessibility.spec.ts:18,37,78-127,146-229,231-360",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/e2e/accessibility.spec.ts",
+      "exists": true
+    },
+    "claimBytes": 947
+  },
+  {
+    "id": "TE-13",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "runner.mobile.spec.ts is the only test in mobile-chromium; chromium skips mobile specs.",
+    "class": "restates_code",
+    "evidence": "TESTING.md:55; playwright.config.ts:25-38; test/e2e/runner.mobile.spec.ts",
+    "enforcement": {
+      "kind": "config",
+      "target": "playwright.config.ts",
+      "exists": true
+    },
+    "claimBytes": 208
+  },
+  {
+    "id": "TE-14",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "Shared helpers/fixtures live in test/e2e/helpers.ts (lecture text, answer lookup, matching lookup, error tracking).",
+    "class": "restates_code",
+    "evidence": "TESTING.md:57-59; test/e2e/helpers.ts:8-28,179-194",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/e2e/helpers.ts",
+      "exists": true
+    },
+    "claimBytes": 208
+  },
+  {
+    "id": "TE-15",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "The unit-test table covers all 24 test files.",
+    "class": "restates_code",
+    "evidence": "TESTING.md:61-71 names ~14 files; clean-worktree has 24 files including generate-quiz-*, quiz-latency, quiz-title, save-attempt-guard, client-ip, security-schema-rejection, web-reader-pinning/redirect/ssrf",
+    "enforcement": {
+      "kind": "test",
+      "target": "generated file table from git ls-files test/*.test.ts",
+      "exists": false
+    },
+    "claimBytes": 600
+  },
+  {
+    "id": "TE-16",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "Under E2E_MOCK_AI=1 mockLLM(prompt) returns canned JSON by marker in src/ai/llm.ts.",
+    "class": "restates_code",
+    "evidence": "TESTING.md:85; src/ai/llm.ts:648-683",
+    "enforcement": {
+      "kind": "config",
+      "target": "src/ai/llm.ts",
+      "exists": true
+    },
+    "claimBytes": 347
+  },
+  {
+    "id": "TE-17",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "Supabase is replaced by an in-memory chainable builder in src/lib/mock-supabase.ts supporting insert/select/delete/eq/order/limit/single/maybeSingle.",
+    "class": "restates_code",
+    "evidence": "TESTING.md:86; src/lib/mock-supabase.ts:61-148",
+    "enforcement": {
+      "kind": "config",
+      "target": "src/lib/mock-supabase.ts",
+      "exists": true
+    },
+    "claimBytes": 303
+  },
+  {
+    "id": "TE-18",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "web-reader returns a canned HTML article and nonexistent.invalid simulates unreachable.",
+    "class": "restates_code",
+    "evidence": "TESTING.md:87; src/lib/web-reader.ts:182-184",
+    "enforcement": {
+      "kind": "config",
+      "target": "src/lib/web-reader.ts",
+      "exists": true
+    },
+    "claimBytes": 240
+  },
+  {
+    "id": "TE-19",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "Rate limiting always allows under E2E_MOCK_AI=1.",
+    "class": "restates_code",
+    "evidence": "TESTING.md:88; src/lib/rate-limit.ts:123-126",
+    "enforcement": {
+      "kind": "config",
+      "target": "src/lib/rate-limit.ts",
+      "exists": true
+    },
+    "claimBytes": 177
+  },
+  {
+    "id": "TE-20",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "Turnstile verification always passes under E2E_MOCK_AI=1.",
+    "class": "restates_code",
+    "evidence": "TESTING.md:89; src/lib/rate-limit.ts:265-266",
+    "enforcement": {
+      "kind": "config",
+      "target": "src/lib/rate-limit.ts",
+      "exists": true
+    },
+    "claimBytes": 177
+  },
+  {
+    "id": "TE-21",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "The Turnstile widget never renders because NEXT_PUBLIC_TURNSTILE_SITE_KEY is empty in the e2e env.",
+    "class": "restates_code",
+    "evidence": "TESTING.md:90; playwright.config.ts:55; src/components/quiz-client.tsx:27",
+    "enforcement": {
+      "kind": "config",
+      "target": "playwright.config.ts",
+      "exists": true
+    },
+    "claimBytes": 145
+  },
+  {
+    "id": "TE-22",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "E2E_MOCK_AI is only ever read on the test server; production paths are untouched.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "TESTING.md:92-93; process.env.E2E_MOCK_AI is read in production modules but only set by playwright.config.ts",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 177
+  },
+  {
+    "id": "TE-23",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "The isolated server runs on 9003 as next build && next start, with E2E_DEV_SERVER=1 falling back to next dev.",
+    "class": "restates_code",
+    "evidence": "TESTING.md:97-100; playwright.config.ts:40-51",
+    "enforcement": {
+      "kind": "config",
+      "target": "playwright.config.ts",
+      "exists": true
+    },
+    "claimBytes": 328
+  },
+  {
+    "id": "TE-24",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "E2E uses a separate .next-e2e build dir via NEXT_E2E_DIST_DIR in next.config.ts.",
+    "class": "restates_code",
+    "evidence": "TESTING.md:101-102; next.config.ts:5-7; playwright.config.ts:56",
+    "enforcement": {
+      "kind": "config",
+      "target": "next.config.ts",
+      "exists": true
+    },
+    "claimBytes": 202
+  },
+  {
+    "id": "TE-25",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "The webServer waits on /api/e2e-mock-status, which returns 200 only when E2E_MOCK_AI=1, so a stale unmocked server fails fast.",
+    "class": "restates_code",
+    "evidence": "TESTING.md:103-106; playwright.config.ts:5-8,48; src/app/api/e2e-mock-status/route.ts:7-13",
+    "enforcement": {
+      "kind": "config",
+      "target": "playwright.config.ts + route.ts",
+      "exists": true
+    },
+    "claimBytes": 271
+  },
+  {
+    "id": "TE-26",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "Parallelism is fullyParallel with workers CI ? 1 : 4.",
+    "class": "restates_code",
+    "evidence": "TESTING.md:107-108; playwright.config.ts:12-15",
+    "enforcement": {
+      "kind": "config",
+      "target": "playwright.config.ts",
+      "exists": true
+    },
+    "claimBytes": 271
+  },
+  {
+    "id": "TE-27",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "Each test gets a fresh browser context and device id, so history is isolated; published quizzes use random slugs.",
+    "class": "restates_code",
+    "evidence": "TESTING.md:109-110; test/e2e/helpers.ts gotoHome; src/lib/device-cookie.ts; src/lib/mock-supabase.ts:33",
+    "enforcement": {
+      "kind": "config",
+      "target": "Playwright context isolation + mock store",
+      "exists": true
+    },
+    "claimBytes": 240
+  },
+  {
+    "id": "TE-28",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "test/e2e/helpers.ts mirrors the exact canned questions in mockLLM.",
+    "class": "enforceable",
+    "evidence": "TESTING.md:112-116; test/e2e/helpers.ts:10-28; src/ai/llm.ts:584-645",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/e2e-mock-fixtures.test.ts",
+      "exists": false
+    },
+    "claimBytes": 177
+  },
+  {
+    "id": "TE-29",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "The §4 playwright.config.ts snippet matches the real config.",
+    "class": "restates_code",
+    "evidence": "TESTING.md:124-140; actual playwright.config.ts:10-59 adds use/trace/screenshot, projects, testIgnore/testMatch, stdout and omits none of the listed keys",
+    "enforcement": {
+      "kind": "config",
+      "target": "playwright.config.ts",
+      "exists": true
+    },
+    "claimBytes": 537
+  },
+  {
+    "id": "TE-30",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "Generated artifacts .next, .next-e2e, test-results, playwright-report, blob-report, playwright/.cache are excluded in tsconfig, eslint, and oxlint.",
+    "class": "restates_code",
+    "evidence": "TESTING.md:144-146; tsconfig.json:40-49; eslint.config.mjs:15-22; oxlint.config.mts:4-11",
+    "enforcement": {
+      "kind": "config",
+      "target": "tsconfig.json; eslint.config.mjs; oxlint.config.mts",
+      "exists": true
+    },
+    "claimBytes": 208
+  },
+  {
+    "id": "TE-31",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "CSP-safe printing regression: print popup has no inline script and actually calls window.print().",
+    "class": "enforceable",
+    "evidence": "TESTING.md:155-158; test/quiz-export.test.ts:98-100; test/e2e/exports.spec.ts:44-70",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/quiz-export.test.ts + test/e2e/exports.spec.ts",
+      "exists": true
+    },
+    "claimBytes": 240
+  },
+  {
+    "id": "TE-32",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "Practice Missed maps missed questions from the processed (shuffled) quiz, guarded by generation.spec.ts.",
+    "class": "enforceable",
+    "evidence": "TESTING.md:159-162; test/quiz-processors.test.ts; test/e2e/generation.spec.ts Practice Missed test",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/quiz-processors.test.ts + test/e2e/generation.spec.ts",
+      "exists": true
+    },
+    "claimBytes": 240
+  },
+  {
+    "id": "TE-33",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "History refetches from the DB whenever the tab becomes active.",
+    "class": "enforceable",
+    "evidence": "TESTING.md:163-164; src/components/quiz/history-panel.tsx:106-111; src/app/page.tsx:92-94; test/e2e/share-history.spec.ts:150",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/e2e/share-history.spec.ts",
+      "exists": true
+    },
+    "claimBytes": 208
+  },
+  {
+    "id": "TE-34",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "Wrong-selected options use dark --destructive rgb(239, 68, 68), asserted via computed styles.",
+    "class": "enforceable",
+    "evidence": "TESTING.md:165-166; actual src/app/globals.css:103 --destructive is 355.3 65.2% 65.1% (~rgb(224,105,109)); test/e2e/accessibility.spec.ts:124-125 asserts data-answer-state and bg-destructive/10, not the RGB",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/e2e/accessibility.spec.ts assert computed backgroundColor equals CSS token",
+      "exists": false
+    },
+    "claimBytes": 208
+  },
+  {
+    "id": "TE-35",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "Shared quizzes expose /q/<slug> canonical and noindex, follow.",
+    "class": "enforceable",
+    "evidence": "TESTING.md:167-168; src/app/q/[slug]/page.tsx:16-19; test/e2e/accessibility.spec.ts:177-187",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/e2e/accessibility.spec.ts",
+      "exists": true
+    },
+    "claimBytes": 208
+  },
+  {
+    "id": "TE-36",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "Recharts charts mount only at non-zero size; the suite asserts no width(0)/height(0) warnings.",
+    "class": "enforceable",
+    "evidence": "TESTING.md:169-170; src/components/quiz/history-panel.tsx:561-587; test/e2e/share-history.spec.ts:203",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/e2e/share-history.spec.ts",
+      "exists": true
+    },
+    "claimBytes": 208
+  },
+  {
+    "id": "TE-37",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "SSRF hardening blocks private/loopback hosts, tested in web-reader.test.ts.",
+    "class": "enforceable",
+    "evidence": "TESTING.md:171; src/lib/web-reader.ts:50-72; test/web-reader.test.ts; test/web-reader-ssrf.test.ts",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/web-reader.test.ts + web-reader-ssrf.test.ts",
+      "exists": true
+    },
+    "claimBytes": 177
+  },
+  {
+    "id": "TE-38",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "Topic-label humanization spaces out camelCase AI slugs.",
+    "class": "enforceable",
+    "evidence": "TESTING.md:172; src/lib/utils.ts:14-19; test/utils.test.ts",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/utils.test.ts",
+      "exists": true
+    },
+    "claimBytes": 177
+  },
+  {
+    "id": "TE-39",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "CSV formula neutralization prefixes apostrophes to tokens starting with =, +, -, or @.",
+    "class": "enforceable",
+    "evidence": "TESTING.md:173-175; src/lib/quiz-export.ts:32; test/quiz-export.test.ts:66-79",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/quiz-export.test.ts",
+      "exists": true
+    },
+    "claimBytes": 208
+  },
+  {
+    "id": "TE-40",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "Theme/touch-target guard toggles the real ThemeToggle and measures controls at >=44px.",
+    "class": "enforceable",
+    "evidence": "TESTING.md:176-177; test/e2e/accessibility.spec.ts:78-127,231-250",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/e2e/accessibility.spec.ts",
+      "exists": true
+    },
+    "claimBytes": 208
+  },
+  {
+    "id": "TE-41",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "@axe-core/playwright must be in devDependencies for the e2e suite.",
+    "class": "restates_code",
+    "evidence": "TESTING.md:179-181; package.json:45 @axe-core/playwright ^4.14.0",
+    "enforcement": {
+      "kind": "config",
+      "target": "package.json",
+      "exists": true
+    },
+    "claimBytes": 177
+  },
+  {
+    "id": "TE-42",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "Offline manual check: the service worker caches only the app shell; history/retake/share stay online.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "TESTING.md:183-188; public/sw.js:1-12,39-56 (manual, not automated)",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 271
+  },
+  {
+    "id": "TE-43",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "The config honours CI for forbidOnly, retries, workers, and reuseExistingServer.",
+    "class": "restates_code",
+    "evidence": "TESTING.md:194-200; playwright.config.ts:13-15,49",
+    "enforcement": {
+      "kind": "config",
+      "target": "playwright.config.ts",
+      "exists": true
+    },
+    "claimBytes": 347
+  },
+  {
+    "id": "TE-44",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "Suggested pipeline is npm ci, playwright install --with-deps chromium, typecheck, lint, lint:ox, test, build, test:e2e.",
+    "class": "restates_code",
+    "evidence": "TESTING.md:204-213; .github/workflows/ci.yml:25-66 splits quality and e2e jobs",
+    "enforcement": {
+      "kind": "config",
+      "target": ".github/workflows/ci.yml",
+      "exists": true
+    },
+    "claimBytes": 271
+  },
+  {
+    "id": "TE-45",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "Troubleshooting table: missing playwright/browser, stale unmocked server on 9003, real-AI hits, --headed.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "TESTING.md:219-225; playwright.config.ts:5-8; src/app/api/e2e-mock-status/route.ts",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 347
+  },
+  {
+    "id": "TE-46",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "File map lists playwright.config, six e2e specs, unit tests, and mock source files.",
+    "class": "restates_code",
+    "evidence": "TESTING.md:231-255; git ls-files test playwright.config.ts src/ai/llm.ts src/lib/*",
+    "enforcement": {
+      "kind": "config",
+      "target": "repository tree",
+      "exists": true
+    },
+    "claimBytes": 347
+  },
+  {
+    "id": "TE-47",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "Status table: Vitest 24 files/210 tests, typecheck/lint/lint:ox/build clean, Playwright 6 specs/86 tests.",
+    "class": "enforceable",
+    "evidence": "TESTING.md:261-268; clean-worktree vitest list = 206/24; playwright --list = 86/6; no CI count assertion",
+    "enforcement": {
+      "kind": "test",
+      "target": "CI count assertion for vitest and playwright",
+      "exists": false
+    },
+    "claimBytes": 208
+  },
+  {
+    "id": "TE-48",
+    "file": "TESTING.md",
+    "bytes": 15042,
+    "autoLoaded": false,
+    "claim": "Deploying requires NEXT_PUBLIC_SITE_URL=https://quizify.netlify.app because an existing env var overrides the manifest fallback.",
+    "class": "restates_code",
+    "evidence": "TESTING.md:270-272; src/app/manifest.ts:4; .env.local.example NEXT_PUBLIC_SITE_URL",
+    "enforcement": {
+      "kind": "config",
+      "target": "src/app/manifest.ts + env example",
+      "exists": true
+    },
+    "claimBytes": 212
+  },
+  {
+    "id": "SE-01",
+    "file": "docs/SECURITY-ENV.md",
+    "bytes": 13728,
+    "autoLoaded": false,
+    "claim": "This file contains no secret values, only placeholders.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "docs/SECURITY-ENV.md:3; git grep finds no keys",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 275
+  },
+  {
+    "id": "SE-02",
+    "file": "docs/SECURITY-ENV.md",
+    "bytes": 13728,
+    "autoLoaded": false,
+    "claim": "Upstash sliding-window limiting is used only when both REST vars are set; missing/error falls back to per-instance in-memory; E2E skips limiting.",
+    "class": "restates_code",
+    "evidence": "docs/SECURITY-ENV.md:7; src/lib/rate-limit.ts:89-147,123-126; test/security-hardening.test.ts:91-119",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/security-hardening.test.ts",
+      "exists": true
+    },
+    "claimBytes": 559
+  },
+  {
+    "id": "SE-03",
+    "file": "docs/SECURITY-ENV.md",
+    "bytes": 13728,
+    "autoLoaded": false,
+    "claim": "IP key prefers x-nf-client-connection-ip, then validated x-real-ip, then one shared bucket; x-forwarded-for is never trusted.",
+    "class": "restates_code",
+    "evidence": "docs/SECURITY-ENV.md:9; src/lib/rate-limit.ts:178-203; test/client-ip.test.ts",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/client-ip.test.ts",
+      "exists": true
+    },
+    "claimBytes": 473
+  },
+  {
+    "id": "SE-04",
+    "file": "docs/SECURITY-ENV.md",
+    "bytes": 13728,
+    "autoLoaded": false,
+    "claim": "Upstash setup steps: create DB near functions, copy REST URL/token, set Functions/Runtime-scoped vars in Netlify, redeploy.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": "docs/SECURITY-ENV.md:11-30",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 774
+  },
+  {
+    "id": "SE-05",
+    "file": "docs/SECURITY-ENV.md",
+    "bytes": 13728,
+    "autoLoaded": false,
+    "claim": "Use the REST client, not a TCP or redis:// URL.",
+    "class": "restates_code",
+    "evidence": "docs/SECURITY-ENV.md:20; src/lib/rate-limit.ts:7-8,97-100 imports @upstash/redis REST client",
+    "enforcement": {
+      "kind": "config",
+      "target": "src/lib/rate-limit.ts",
+      "exists": true
+    },
+    "claimBytes": 172
+  },
+  {
+    "id": "SE-06",
+    "file": "docs/SECURITY-ENV.md",
+    "bytes": 13728,
+    "autoLoaded": false,
+    "claim": "Do not claim Upstash is active until setup and checks pass.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "docs/SECURITY-ENV.md:30",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 215
+  },
+  {
+    "id": "SE-07",
+    "file": "docs/SECURITY-ENV.md",
+    "bytes": 13728,
+    "autoLoaded": false,
+    "claim": "Confirm Upstash via Netlify function logs, Upstash dashboard, and a two-network shared-budget check.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": "docs/SECURITY-ENV.md:32-38",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 559
+  },
+  {
+    "id": "SE-08",
+    "file": "docs/SECURITY-ENV.md",
+    "bytes": 13728,
+    "autoLoaded": false,
+    "claim": "Turnstile is opt-in; verification is a no-op only while TURNSTILE_SECRET_KEY is unset.",
+    "class": "restates_code",
+    "evidence": "docs/SECURITY-ENV.md:42; src/lib/rate-limit.ts:255-274; test/security-hardening.test.ts:46-48",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/security-hardening.test.ts",
+      "exists": true
+    },
+    "claimBytes": 430
+  },
+  {
+    "id": "SE-09",
+    "file": "docs/SECURITY-ENV.md",
+    "bytes": 13728,
+    "autoLoaded": false,
+    "claim": "When the secret is set, verification checks success, hostname, and the quizify action, and fails closed on network errors.",
+    "class": "enforceable",
+    "evidence": "docs/SECURITY-ENV.md:44; src/lib/rate-limit.ts:277-295; test/security-hardening.test.ts:50-76",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/security-hardening.test.ts",
+      "exists": true
+    },
+    "claimBytes": 387
+  },
+  {
+    "id": "SE-10",
+    "file": "docs/SECURITY-ENV.md",
+    "bytes": 13728,
+    "autoLoaded": false,
+    "claim": "A successful check exchanges a single-use token for a signed quizify_bot cookie (HttpOnly, Secure in production, SameSite=Lax) that expires after two hours.",
+    "class": "restates_code",
+    "evidence": "docs/SECURITY-ENV.md:46; src/lib/device-cookie.ts:9-10,34-42,49-68; src/app/actions.ts:63-74",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/device-cookie.test.ts",
+      "exists": true
+    },
+    "claimBytes": 473
+  },
+  {
+    "id": "SE-11",
+    "file": "docs/SECURITY-ENV.md",
+    "bytes": 13728,
+    "autoLoaded": false,
+    "claim": "Env vars are TURNSTILE_SECRET_KEY, TURNSTILE_EXPECTED_HOSTNAME (host only), and NEXT_PUBLIC_TURNSTILE_SITE_KEY.",
+    "class": "restates_code",
+    "evidence": "docs/SECURITY-ENV.md:48-52; src/lib/rate-limit.ts:267,288; src/components/quiz-client.tsx:27",
+    "enforcement": {
+      "kind": "config",
+      "target": "source env reads",
+      "exists": true
+    },
+    "claimBytes": 344
+  },
+  {
+    "id": "SE-12",
+    "file": "docs/SECURITY-ENV.md",
+    "bytes": 13728,
+    "autoLoaded": false,
+    "claim": "Production keys are configured in Netlify and never committed.",
+    "class": "restates_code",
+    "evidence": "docs/SECURITY-ENV.md:54; .gitignore .env.local; .env.local.example placeholders",
+    "enforcement": {
+      "kind": "config",
+      "target": ".gitignore",
+      "exists": true
+    },
+    "claimBytes": 258
+  },
+  {
+    "id": "SE-13",
+    "file": "docs/SECURITY-ENV.md",
+    "bytes": 13728,
+    "autoLoaded": false,
+    "claim": "To enable Turnstile: create widget, set Netlify vars, redeploy, confirm valid token succeeds and bad/missing token is rejected.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": "docs/SECURITY-ENV.md:56-61",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 516
+  },
+  {
+    "id": "SE-14",
+    "file": "docs/SECURITY-ENV.md",
+    "bytes": 13728,
+    "autoLoaded": false,
+    "claim": "Three historical OpenAI/OpenRouter keys were checked on 2026-11-11 and all returned 401, so they are revoked.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "docs/SECURITY-ENV.md:63-65; external provider state, not verifiable from repo",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 344
+  },
+  {
+    "id": "SE-15",
+    "file": "docs/SECURITY-ENV.md",
+    "bytes": 13728,
+    "autoLoaded": false,
+    "claim": "Remaining work: enable GitHub secret scanning/push protection, optionally purge history, never commit .env.local, rotate any uncovered key.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": "docs/SECURITY-ENV.md:67-72",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 430
+  },
+  {
+    "id": "SE-16",
+    "file": "docs/SECURITY-ENV.md",
+    "bytes": 13728,
+    "autoLoaded": false,
+    "claim": "Enable secret scanning and push protection with gh api PATCH or the GitHub Security settings UI.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": "docs/SECURITY-ENV.md:74-105",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 860
+  },
+  {
+    "id": "SE-17",
+    "file": "docs/SECURITY-ENV.md",
+    "bytes": 13728,
+    "autoLoaded": false,
+    "claim": "Verify a suspected leaked key with curl to OpenAI/OpenRouter: 401 means dead, 200 means live.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": "docs/SECURITY-ENV.md:107-128",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 688
+  },
+  {
+    "id": "SE-18",
+    "file": "docs/SECURITY-ENV.md",
+    "bytes": 13728,
+    "autoLoaded": false,
+    "claim": "The attempt-limit migration caps quiz_attempts at 200 rows per device with an advisory lock and rejects rows over 512 KiB.",
+    "class": "restates_code",
+    "evidence": "docs/SECURITY-ENV.md:132; supabase/migrations/20261111000000_attempt_limits.sql:10-40",
+    "enforcement": {
+      "kind": "test",
+      "target": "supabase/tests/attempt_limits.sql",
+      "exists": true
+    },
+    "claimBytes": 473
+  },
+  {
+    "id": "SE-19",
+    "file": "docs/SECURITY-ENV.md",
+    "bytes": 13728,
+    "autoLoaded": false,
+    "claim": "The migration is verified applied as of 2026-11-19 and must not be re-run against production.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "docs/SECURITY-ENV.md:134; external remote migration state",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 301
+  },
+  {
+    "id": "SE-20",
+    "file": "docs/SECURITY-ENV.md",
+    "bytes": 13728,
+    "autoLoaded": false,
+    "claim": "Read-only verification is select tgname from pg_trigger where tgname = quiz_attempts_limits.",
+    "class": "restates_code",
+    "evidence": "docs/SECURITY-ENV.md:136-142; supabase/migrations/20261111000000_attempt_limits.sql:38-40",
+    "enforcement": {
+      "kind": "config",
+      "target": "migration trigger name",
+      "exists": true
+    },
+    "claimBytes": 258
+  },
+  {
+    "id": "SE-21",
+    "file": "docs/SECURITY-ENV.md",
+    "bytes": 13728,
+    "autoLoaded": false,
+    "claim": "Local verification is supabase start plus psql -f supabase/tests/attempt_limits.sql.",
+    "class": "restates_code",
+    "evidence": "docs/SECURITY-ENV.md:144-150; supabase/tests/attempt_limits.sql",
+    "enforcement": {
+      "kind": "test",
+      "target": "supabase/tests/attempt_limits.sql",
+      "exists": true
+    },
+    "claimBytes": 301
+  },
+  {
+    "id": "SE-22",
+    "file": "docs/SECURITY-ENV.md",
+    "bytes": 13728,
+    "autoLoaded": false,
+    "claim": "The SQL test inserts 200 rows, rejects the 201st and an oversized payload, rolls back, and prints attempt_limits_ok.",
+    "class": "restates_code",
+    "evidence": "docs/SECURITY-ENV.md:152; supabase/tests/attempt_limits.sql",
+    "enforcement": {
+      "kind": "test",
+      "target": "supabase/tests/attempt_limits.sql",
+      "exists": true
+    },
+    "claimBytes": 301
+  },
+  {
+    "id": "SE-23",
+    "file": "docs/SECURITY-ENV.md",
+    "bytes": 13728,
+    "autoLoaded": false,
+    "claim": "Two hardening migrations were auto-applied by the Supabase GitHub integration on PR #46; both versions are in schema_migrations, the covering index exists, and enforce_attempt_limits has search_path=\"\".",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "docs/SECURITY-ENV.md:154-161; supabase/migrations/20261119000001_*.sql, 20261119000002_*.sql; remote state external",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 516
+  },
+  {
+    "id": "SE-24",
+    "file": "docs/SECURITY-ENV.md",
+    "bytes": 13728,
+    "autoLoaded": false,
+    "claim": "A merge to master is a production migration trigger; review migration files in the PR before merging.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "docs/SECURITY-ENV.md:158",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 215
+  },
+  {
+    "id": "SE-25",
+    "file": "docs/SECURITY-ENV.md",
+    "bytes": 13728,
+    "autoLoaded": false,
+    "claim": "The 20261119 migrations pin search_path on enforce_attempt_limits and add a covering index on quiz_attempts(quiz_id).",
+    "class": "restates_code",
+    "evidence": "docs/SECURITY-ENV.md:160-161; supabase/migrations/20261119000001_secure_function_search_path.sql; 20261119000002_quiz_attempts_quiz_id_index.sql",
+    "enforcement": {
+      "kind": "config",
+      "target": "migration files",
+      "exists": true
+    },
+    "claimBytes": 344
+  },
+  {
+    "id": "SE-26",
+    "file": "docs/SECURITY-ENV.md",
+    "bytes": 13728,
+    "autoLoaded": false,
+    "claim": "RLS stays enabled with no policies on quizzes and quiz_attempts; all access uses the server-only service-role client.",
+    "class": "enforceable",
+    "evidence": "docs/SECURITY-ENV.md:163; supabase/migrations/20260815054310_init_quizzes_and_quiz_attempts.sql:51-52; src/lib/supabase-server.ts:1-2",
+    "enforcement": {
+      "kind": "test",
+      "target": "supabase/tests/rls_invariant.sql asserting relrowsecurity and zero policies",
+      "exists": false
+    },
+    "claimBytes": 430
+  },
+  {
+    "id": "SE-27",
+    "file": "docs/SECURITY-ENV.md",
+    "bytes": 13728,
+    "autoLoaded": false,
+    "claim": "The deployment checklist marks migration/rate-limit/Turnstile/server-only items done and leaves Upstash, Turnstile keys, GitHub scanning, and service-role scoping unchecked.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": "docs/SECURITY-ENV.md:167-178",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 516
+  },
+  {
+    "id": "SE-28",
+    "file": "docs/SECURITY-ENV.md",
+    "bytes": 13728,
+    "autoLoaded": false,
+    "claim": "Owner must set the listed Netlify env vars (Upstash, Turnstile, Supabase, site URL, AI keys, Umami).",
+    "class": "enforceable",
+    "evidence": "docs/SECURITY-ENV.md:182-193; .env.local.example; src reads DEVICE_COOKIE_SECRET (device-cookie.ts:16) and NEXT_PUBLIC_UMAMI_SCRIPT_URL (layout.tsx:18) which are omitted",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/env-doc-sync.test.ts comparing process.env names in src to .env.local.example and docs",
+      "exists": false
+    },
+    "claimBytes": 473
+  },
+  {
+    "id": "SE-29",
+    "file": "docs/SECURITY-ENV.md",
+    "bytes": 13728,
+    "autoLoaded": false,
+    "claim": "GitHub settings should have secret scanning, push protection, and private vulnerability reporting enabled.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "docs/SECURITY-ENV.md:195-200; external repo settings",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 258
+  },
+  {
+    "id": "SE-30",
+    "file": "docs/SECURITY-ENV.md",
+    "bytes": 13728,
+    "autoLoaded": false,
+    "claim": "Prompt injection defense in depth: inert delimiters around untrusted material, strict Zod validation per flow, JSON-only response formats and output-token caps where supported.",
+    "class": "restates_code",
+    "evidence": "docs/SECURITY-ENV.md:206-208; src/ai/flows/*.ts; test/chunks-and-schemas.test.ts; test/quiz-validators.test.ts",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/quiz-validators.test.ts + chunks-and-schemas.test.ts",
+      "exists": true
+    },
+    "claimBytes": 516
+  },
+  {
+    "id": "SE-31",
+    "file": "docs/SECURITY-ENV.md",
+    "bytes": 13728,
+    "autoLoaded": false,
+    "claim": "AI output is untrusted text; schema validation and output budgets must stay, but injection is not fully preventable.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "docs/SECURITY-ENV.md:208",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 258
+  },
+  {
+    "id": "SE-32",
+    "file": "docs/SECURITY-ENV.md",
+    "bytes": 13728,
+    "autoLoaded": false,
+    "claim": "The server recomputes score and correct flags from selectedIndex/matches, requires total == question count, and rejects duplicate/out-of-range indices or score > total.",
+    "class": "enforceable",
+    "evidence": "docs/SECURITY-ENV.md:212; src/lib/save-attempt.ts:49-75,108-130; test/security-hardening.test.ts:123-153",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/security-hardening.test.ts + save-attempt-guard.test.ts",
+      "exists": true
+    },
+    "claimBytes": 516
+  },
+  {
+    "id": "SE-33",
+    "file": "docs/SECURITY-ENV.md",
+    "bytes": 13728,
+    "autoLoaded": false,
+    "claim": "Anonymous generated quizzes have client-supplied question sets, so integrity is internal only; do not treat device history as authoritative or a leaderboard.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "docs/SECURITY-ENV.md:214; src/app/actions.ts generateQuiz accepts client text",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 295
+  },
+  {
+    "id": "DE-01",
+    "file": "docs/design.md",
+    "bytes": 9138,
+    "autoLoaded": false,
+    "claim": "Quizify feels like a study instrument: paper in light, ink in dark, warm but never AI magic.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "docs/design.md:8-13",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 366
+  },
+  {
+    "id": "DE-02",
+    "file": "docs/design.md",
+    "bytes": 9138,
+    "autoLoaded": false,
+    "claim": "No purple gradients, glowing controls, decorative motion, or a wall of rounded containers.",
+    "class": "enforceable",
+    "evidence": "docs/design.md:10-13; no lint/test; heuristic scan of className possible",
+    "enforcement": {
+      "kind": "lint",
+      "target": "tools/oxlint/anti-slop/rules/no-decorative-ui-patterns.ts",
+      "exists": false
+    },
+    "claimBytes": 292
+  },
+  {
+    "id": "DE-03",
+    "file": "docs/design.md",
+    "bytes": 9138,
+    "autoLoaded": false,
+    "claim": "Light and dark modes ship with a persistent top-bar toggle and the same hierarchy.",
+    "class": "restates_code",
+    "evidence": "docs/design.md:15-17; src/components/theme-toggle.tsx; src/app/layout.tsx; test/e2e/accessibility.spec.ts:78-102,331-340",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/e2e/accessibility.spec.ts",
+      "exists": true
+    },
+    "claimBytes": 256
+  },
+  {
+    "id": "DE-04",
+    "file": "docs/design.md",
+    "bytes": 9138,
+    "autoLoaded": false,
+    "claim": "Dial: ENERGY 2 / RHYTHM 2 / MOTION 1.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "docs/design.md:19",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 110
+  },
+  {
+    "id": "DE-05",
+    "file": "docs/design.md",
+    "bytes": 9138,
+    "autoLoaded": false,
+    "claim": "Light palette: background #ffffff, text #1a1a1a, muted #8a8a8a, border #b8b8b8, primary #3b7dd8, accent #d68c27, purple #7b5bb6, green #3d9a57, red #d1383d, cyan #318795.",
+    "class": "restates_code",
+    "evidence": "docs/design.md:29-40; src/app/globals.css:9-61 HSL tokens",
+    "enforcement": {
+      "kind": "config",
+      "target": "src/app/globals.css",
+      "exists": true
+    },
+    "claimBytes": 439
+  },
+  {
+    "id": "DE-06",
+    "file": "docs/design.md",
+    "bytes": 9138,
+    "autoLoaded": false,
+    "claim": "Light contrast: muted #6b6b6b 5.33:1, #8a8a8a 3.45:1, #b8b8b8 card outlines, #0a0a0a on #3b7dd8 4.82:1, links #7b5bb6 5.23:1.",
+    "class": "enforceable",
+    "evidence": "docs/design.md:42-48; test/e2e/accessibility.spec.ts:78-127,198-228 Axe wcag2aa",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/e2e/accessibility.spec.ts Axe contrast",
+      "exists": true
+    },
+    "claimBytes": 329
+  },
+  {
+    "id": "DE-07",
+    "file": "docs/design.md",
+    "bytes": 9138,
+    "autoLoaded": false,
+    "claim": "Dark palette: background #0a0a0a, panel #141414, element #1e1e1e, border #484848, text #eeeeee, muted #808080, primary #fab283, accent #9d7cd8, blue #5c9cf5, green #7fd88f, red #e06c75, cyan #56b6c2, yellow #e5c07b, warning #f5a742.",
+    "class": "restates_code",
+    "evidence": "docs/design.md:52-67; src/app/globals.css:78-130 HSL tokens",
+    "enforcement": {
+      "kind": "config",
+      "target": "src/app/globals.css",
+      "exists": true
+    },
+    "claimBytes": 475
+  },
+  {
+    "id": "DE-08",
+    "file": "docs/design.md",
+    "bytes": 9138,
+    "autoLoaded": false,
+    "claim": "Dark contrast: muted #808080 on #141414 4.66:1, control edges 5.01:1, fills with #0a0a0a text all above 4.5:1, red fill 6.2:1.",
+    "class": "enforceable",
+    "evidence": "docs/design.md:69-72; test/e2e/accessibility.spec.ts:198-228",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/e2e/accessibility.spec.ts Axe contrast",
+      "exists": true
+    },
+    "claimBytes": 292
+  },
+  {
+    "id": "DE-09",
+    "file": "docs/design.md",
+    "bytes": 9138,
+    "autoLoaded": false,
+    "claim": "Chrome palette: page #0c0c0c, text #fafafa, muted #8f8f8f, borders #2e2e2e, link #4f8bff, favicon #131010, logo #5a5858.",
+    "class": "restates_code",
+    "evidence": "docs/design.md:74-84; src/app/globals.css:110-121 tokens",
+    "enforcement": {
+      "kind": "config",
+      "target": "src/app/globals.css",
+      "exists": true
+    },
+    "claimBytes": 329
+  },
+  {
+    "id": "DE-10",
+    "file": "docs/design.md",
+    "bytes": 9138,
+    "autoLoaded": false,
+    "claim": "State must be understandable by label, icon, and border, not color alone; do not add a new accent without a concrete interaction.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "docs/design.md:86-88; test/e2e/accessibility.spec.ts:124-125 data-answer-state",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 256
+  },
+  {
+    "id": "DE-11",
+    "file": "docs/design.md",
+    "bytes": 9138,
+    "autoLoaded": false,
+    "claim": "Treat canvas as desk and cards as paper; ink border plus hard offset shadow; opaque surfaces, translucency only for overlays; dot-screen identity motif.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": "docs/design.md:90-99; src/app/globals.css:1219 dot screen",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 512
+  },
+  {
+    "id": "DE-12",
+    "file": "docs/design.md",
+    "bytes": 9138,
+    "autoLoaded": false,
+    "claim": "Do not use large decorative gradients, gradient text, neon glows, or mesh backgrounds.",
+    "class": "enforceable",
+    "evidence": "docs/design.md:100-101; no lint/test; grep finds only functional gradients in globals.css",
+    "enforcement": {
+      "kind": "lint",
+      "target": "tools/oxlint/anti-slop/rules/no-decorative-ui-patterns.ts",
+      "exists": false
+    },
+    "claimBytes": 256
+  },
+  {
+    "id": "DE-13",
+    "file": "docs/design.md",
+    "bytes": 9138,
+    "autoLoaded": false,
+    "claim": "Buttons are compact rectangles; pill shapes only for status badges and compact filters.",
+    "class": "enforceable",
+    "evidence": "docs/design.md:102-103; no lint/test; rounded-full appears on badges/chips and toggle controls",
+    "enforcement": {
+      "kind": "lint",
+      "target": "tools/oxlint/anti-slop/rules/no-all-pill-actions.ts",
+      "exists": false
+    },
+    "claimBytes": 256
+  },
+  {
+    "id": "DE-14",
+    "file": "docs/design.md",
+    "bytes": 9138,
+    "autoLoaded": false,
+    "claim": "Icons are supporting marks, close to text, aria-hidden when decorative.",
+    "class": "enforceable",
+    "evidence": "docs/design.md:104-106; src/components/**/*.tsx aria-hidden usage; Axe audit test/e2e/accessibility.spec.ts:198-228",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/e2e/accessibility.spec.ts Axe",
+      "exists": true
+    },
+    "claimBytes": 256
+  },
+  {
+    "id": "DE-15",
+    "file": "docs/design.md",
+    "bytes": 9138,
+    "autoLoaded": false,
+    "claim": "Use the humanist system sans stack Avenir Next, Segoe UI Variable, Segoe UI, sans-serif.",
+    "class": "restates_code",
+    "evidence": "docs/design.md:110-111; src/app/globals.css:150; tailwind.config.ts:18-19",
+    "enforcement": {
+      "kind": "config",
+      "target": "src/app/globals.css; tailwind.config.ts",
+      "exists": true
+    },
+    "claimBytes": 256
+  },
+  {
+    "id": "DE-16",
+    "file": "docs/design.md",
+    "bytes": 9138,
+    "autoLoaded": false,
+    "claim": "Typography hierarchy: page title 2-3rem heavy, workspace 1.25-1.5rem, question 1-1.125rem, body 0.9375-1rem, metadata 0.75-0.8125rem; no display font or all-caps paragraphs.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": "docs/design.md:113-126",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 512
+  },
+  {
+    "id": "DE-17",
+    "file": "docs/design.md",
+    "bytes": 9138,
+    "autoLoaded": false,
+    "claim": "Readable single column around 60-72rem, not a marketing hero.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "docs/design.md:128-132",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 183
+  },
+  {
+    "id": "DE-18",
+    "file": "docs/design.md",
+    "bytes": 9138,
+    "autoLoaded": false,
+    "claim": "Setup shows source input, then parameters, then generate.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "docs/design.md:134-135; src/components/quiz/quiz-setup.tsx structure",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 183
+  },
+  {
+    "id": "DE-19",
+    "file": "docs/design.md",
+    "bytes": 9138,
+    "autoLoaded": false,
+    "claim": "Paste area reports characters/words and makes the 100-character minimum explicit.",
+    "class": "restates_code",
+    "evidence": "docs/design.md:136-137; src/components/quiz/quiz-setup.tsx:111,303,312-316; test/e2e/setup.spec.ts",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/e2e/setup.spec.ts short-text toast",
+      "exists": true
+    },
+    "claimBytes": 219
+  },
+  {
+    "id": "DE-20",
+    "file": "docs/design.md",
+    "bytes": 9138,
+    "autoLoaded": false,
+    "claim": "Runner header stays compact; on small screens secondary actions live in a More menu.",
+    "class": "enforceable",
+    "evidence": "docs/design.md:138-139; test/e2e/runner.mobile.spec.ts:7-40",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/e2e/runner.mobile.spec.ts",
+      "exists": true
+    },
+    "claimBytes": 219
+  },
+  {
+    "id": "DE-21",
+    "file": "docs/design.md",
+    "bytes": 9138,
+    "autoLoaded": false,
+    "claim": "Preserve the current quiz during regeneration; show progress, cancel, and retry in context.",
+    "class": "enforceable",
+    "evidence": "docs/design.md:140-141; test/generation-recovery.test.ts; no e2e assertion that the old quiz stays mounted during regen",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/e2e/generation.spec.ts assert old questions remain during regenerate",
+      "exists": false
+    },
+    "claimBytes": 256
+  },
+  {
+    "id": "DE-22",
+    "file": "docs/design.md",
+    "bytes": 9138,
+    "autoLoaded": false,
+    "claim": "On mobile, content sizes to contents; never give a column child a desktop flex basis that creates a tall empty card.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "docs/design.md:142-143",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 219
+  },
+  {
+    "id": "DE-23",
+    "file": "docs/design.md",
+    "bytes": 9138,
+    "autoLoaded": false,
+    "claim": "Use real links for navigation and buttons for state changes/submissions.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "docs/design.md:144-145; Axe catches some link/button role misuse",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 219
+  },
+  {
+    "id": "DE-24",
+    "file": "docs/design.md",
+    "bytes": 9138,
+    "autoLoaded": false,
+    "claim": "Setup accepts upload/paste/web/camera; loading distinguishes reading from generating; generation exposes cancel; failure keeps input and exposes retry.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": "docs/design.md:149-154; src/components/quiz/quiz-setup.tsx; test/generation-recovery.test.ts",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 439
+  },
+  {
+    "id": "DE-25",
+    "file": "docs/design.md",
+    "bytes": 9138,
+    "autoLoaded": false,
+    "claim": "Runner header keeps title, count, format, language; mobile More holds export/share/visibility/summary/settings.",
+    "class": "restates_code",
+    "evidence": "docs/design.md:156-161; src/components/quiz/quiz-runner.tsx:280-330; test/e2e/runner.mobile.spec.ts:29-40",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/e2e/runner.mobile.spec.ts",
+      "exists": true
+    },
+    "claimBytes": 329
+  },
+  {
+    "id": "DE-26",
+    "file": "docs/design.md",
+    "bytes": 9138,
+    "autoLoaded": false,
+    "claim": "History deletion asks for confirmation and empty/loading/error/filtered states explain what happened next.",
+    "class": "enforceable",
+    "evidence": "docs/design.md:163-167; src/components/quiz/history-panel.tsx; test/e2e/share-history.spec.ts:185",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/e2e/share-history.spec.ts",
+      "exists": true
+    },
+    "claimBytes": 329
+  },
+  {
+    "id": "DE-27",
+    "file": "docs/design.md",
+    "bytes": 9138,
+    "autoLoaded": false,
+    "claim": "Score card leads with result and next actions; no celebration icon, emoji, rotating quote, or green halo; feedback uses text/border/contrast.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "docs/design.md:169-174; src/components/quiz/score-card.tsx",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 329
+  },
+  {
+    "id": "DE-28",
+    "file": "docs/design.md",
+    "bytes": 9138,
+    "autoLoaded": false,
+    "claim": "Motion is functional, avoids ambient animation, respects prefers-reduced-motion, and never hides focus indicators.",
+    "class": "enforceable",
+    "evidence": "docs/design.md:176-181; src/app/globals.css:1200,1720 prefers-reduced-motion; test/e2e/accessibility.spec.ts reduced-motion and 3px focus-ring tests",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/e2e/accessibility.spec.ts",
+      "exists": true
+    },
+    "claimBytes": 329
+  },
+  {
+    "id": "DE-29",
+    "file": "docs/design.md",
+    "bytes": 9138,
+    "autoLoaded": false,
+    "claim": "Controls need labels/accessible names, fields need labels/descriptions, async status uses status/alert, destructive actions need confirmation or undo.",
+    "class": "enforceable",
+    "evidence": "docs/design.md:183-187; test/e2e/accessibility.spec.ts:198-228 Axe; aria-live/role usage in src/components",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/e2e/accessibility.spec.ts Axe",
+      "exists": true
+    },
+    "claimBytes": 329
+  },
+  {
+    "id": "DE-30",
+    "file": "docs/design.md",
+    "bytes": 9138,
+    "autoLoaded": false,
+    "claim": "Review checklist: recognizable in both themes, obvious next action, icons earn space, mobile compact, recover without data loss, keyboard/reduced-motion/no color-only cues.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": "docs/design.md:189-200",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 364
+  },
+  {
+    "id": "RE-01",
+    "file": "README.md",
+    "bytes": 5914,
+    "autoLoaded": false,
+    "claim": "Quizify turns study material into interactive AI quizzes; stop re-reading, start remembering.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "README.md:1-5; user-facing marketing",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 485
+  },
+  {
+    "id": "RE-02",
+    "file": "README.md",
+    "bytes": 5914,
+    "autoLoaded": false,
+    "claim": "Features: PDF/DOCX/paste/URL/camera input, six formats, adaptive difficulty, 1-50 questions, tutor, summaries, scoring, Practice Missed, insights, Anki/CSV/share/QR, incognito, offline PWA, Umami, dark/light.",
+    "class": "restates_code",
+    "evidence": "README.md:17-35; src/components/quiz/quiz-setup.tsx; src/lib/quiz-export.ts; src/components/quiz/history-panel.tsx; public/sw.js; src/app/layout.tsx",
+    "enforcement": {
+      "kind": "config",
+      "target": "implementation + e2e specs",
+      "exists": true
+    },
+    "claimBytes": 1842
+  },
+  {
+    "id": "RE-03",
+    "file": "README.md",
+    "bytes": 5914,
+    "autoLoaded": false,
+    "claim": "How it works: add material, customize, generate quiz+summary, test and learn.",
+    "class": "restates_code",
+    "evidence": "README.md:39-44; src/components/quiz/quiz-setup.tsx and quiz-client flow",
+    "enforcement": {
+      "kind": "config",
+      "target": "UI flow",
+      "exists": true
+    },
+    "claimBytes": 582
+  },
+  {
+    "id": "RE-04",
+    "file": "README.md",
+    "bytes": 5914,
+    "autoLoaded": false,
+    "claim": "Prerequisites are Node v22+ and an AI API key; default provider is opencode via OPENCODE_API_KEY; Gemini is a fallback via AI_PROVIDER=gemini.",
+    "class": "restates_code",
+    "evidence": "README.md:50-52; package.json:5-7; src/ai/llm.ts:482-488; .env.local.example",
+    "enforcement": {
+      "kind": "config",
+      "target": "package.json; src/ai/llm.ts",
+      "exists": true
+    },
+    "claimBytes": 533
+  },
+  {
+    "id": "RE-05",
+    "file": "README.md",
+    "bytes": 5914,
+    "autoLoaded": false,
+    "claim": "Setup is npm install, copy .env.local.example to .env.local, npm run dev.",
+    "class": "restates_code",
+    "evidence": "README.md:54-71; package.json:9; .env.local.example",
+    "enforcement": {
+      "kind": "config",
+      "target": "package.json",
+      "exists": true
+    },
+    "claimBytes": 533
+  },
+  {
+    "id": "RE-06",
+    "file": "README.md",
+    "bytes": 5914,
+    "autoLoaded": false,
+    "claim": "Netlify env list: required OPENCODE_API_KEY; optional AI_PROVIDER, OPENCODE_MODEL, OPENCODE_VISION_MODEL, NEXT_PUBLIC_SITE_URL, Turnstile, Supabase, Upstash, Umami.",
+    "class": "enforceable",
+    "evidence": "README.md:73-79; src reads also GEMINI_API_KEY/GEMINI_MODEL, TURNSTILE_EXPECTED_HOSTNAME, DEVICE_COOKIE_SECRET, NEXT_PUBLIC_UMAMI_SCRIPT_URL",
+    "enforcement": {
+      "kind": "test",
+      "target": "test/env-doc-sync.test.ts",
+      "exists": false
+    },
+    "claimBytes": 679
+  },
+  {
+    "id": "RE-07",
+    "file": "README.md",
+    "bytes": 5914,
+    "autoLoaded": false,
+    "claim": "Tips: more context, focused material, vary question types, use the tutor.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "README.md:83-88; user advice",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 388
+  },
+  {
+    "id": "RE-08",
+    "file": "README.md",
+    "bytes": 5914,
+    "autoLoaded": false,
+    "claim": "Tech stack: Next.js, TypeScript, Tailwind, PDF.js, Mammoth, opencode/Gemini, Recharts, Readability, Supabase, Upstash, qrcode.react.",
+    "class": "restates_code",
+    "evidence": "README.md:92-94; package.json:19-42",
+    "enforcement": {
+      "kind": "config",
+      "target": "package.json",
+      "exists": true
+    },
+    "claimBytes": 485
+  },
+  {
+    "id": "RE-09",
+    "file": "README.md",
+    "bytes": 5914,
+    "autoLoaded": false,
+    "claim": "Project is largely AI-generated; code and docs were machine-generated.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "README.md:98-103; user-facing provenance notice",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 387
+  },
+  {
+    "id": "SC-01",
+    "file": "SECURITY.md",
+    "bytes": 618,
+    "autoLoaded": false,
+    "claim": "Security fixes apply to the latest default-branch code.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "SECURITY.md:3-5; policy, not code",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 101
+  },
+  {
+    "id": "SC-02",
+    "file": "SECURITY.md",
+    "bytes": 618,
+    "autoLoaded": false,
+    "claim": "Report vulnerabilities privately through the repository Security tab; do not open a public issue.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "SECURITY.md:7-9",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 182
+  },
+  {
+    "id": "SC-03",
+    "file": "SECURITY.md",
+    "bytes": 618,
+    "autoLoaded": false,
+    "claim": "Include affected area, reproduction, impact, mitigation; expect acknowledgement within seven days.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "SECURITY.md:11",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 182
+  },
+  {
+    "id": "SC-04",
+    "file": "SECURITY.md",
+    "bytes": 618,
+    "autoLoaded": false,
+    "claim": "If private reporting is unavailable, contact the repository owner via their GitHub profile.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "SECURITY.md:13",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 153
+  },
+  {
+    "id": "LL-01",
+    "file": "public/llms.txt",
+    "bytes": 1312,
+    "autoLoaded": false,
+    "claim": "Quizify turns notes/documents into AI quizzes with PDF/DOCX upload, formats, difficulty, explanations, summaries.",
+    "class": "restates_code",
+    "evidence": "public/llms.txt:1-9; README.md:11-35",
+    "enforcement": {
+      "kind": "config",
+      "target": "README/implementation",
+      "exists": true
+    },
+    "claimBytes": 454
+  },
+  {
+    "id": "LL-02",
+    "file": "public/llms.txt",
+    "bytes": 1312,
+    "autoLoaded": false,
+    "claim": "Features: six formats, easy/medium/hard, 1-50 questions, explanations, summaries, scoring, dark/light.",
+    "class": "restates_code",
+    "evidence": "public/llms.txt:10-17; README.md:17-35; src/components/quiz/quiz-setup.tsx",
+    "enforcement": {
+      "kind": "config",
+      "target": "README/implementation",
+      "exists": true
+    },
+    "claimBytes": 454
+  },
+  {
+    "id": "LL-03",
+    "file": "public/llms.txt",
+    "bytes": 1312,
+    "autoLoaded": false,
+    "claim": "Usage requires at least 100 characters; built with Next.js/TypeScript/Tailwind; documents parsed locally, only text sent, nothing stored.",
+    "class": "restates_code",
+    "evidence": "public/llms.txt:18-23; src/components/quiz/quiz-setup.tsx:111; README.md:92-94",
+    "enforcement": {
+      "kind": "config",
+      "target": "README/implementation",
+      "exists": true
+    },
+    "claimBytes": 404
+  },
+  {
+    "id": "CP-01",
+    "file": ".omo/plans/clean-and-test-before-github.md",
+    "bytes": 38105,
+    "autoLoaded": false,
+    "claim": "Goal: clean tested repo, gitignore .omo, fix 20 e2e failures, green gates, push four commits.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": ".omo/plans/clean-and-test-before-github.md:5-11; completed historical plan",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 1537
+  },
+  {
+    "id": "CP-02",
+    "file": ".omo/plans/clean-and-test-before-github.md",
+    "bytes": 38105,
+    "autoLoaded": false,
+    "claim": "Must-have scope: .omo gitignore, 66 e2e tests green, six gates, docs accuracy, 22+8 files committed and pushed.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": ".omo/plans/clean-and-test-before-github.md:24-30",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 1428
+  },
+  {
+    "id": "CP-03",
+    "file": ".omo/plans/clean-and-test-before-github.md",
+    "bytes": 38105,
+    "autoLoaded": false,
+    "claim": "Must-not scope: no new unit tests, no Prettier/.nvmrc, no history rewrite, no dependency upgrades, no feature work, no weakened assertions, no committing agent state.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": ".omo/plans/clean-and-test-before-github.md:32-39",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 1428
+  },
+  {
+    "id": "CP-04",
+    "file": ".omo/plans/clean-and-test-before-github.md",
+    "bytes": 38105,
+    "autoLoaded": false,
+    "claim": "Verification is agent-executed through six gates and per-task evidence files.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": ".omo/plans/clean-and-test-before-github.md:41-46; package.json:8-17; .github/workflows/ci.yml",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 1208
+  },
+  {
+    "id": "CP-05",
+    "file": ".omo/plans/clean-and-test-before-github.md",
+    "bytes": 38105,
+    "autoLoaded": false,
+    "claim": "Execution waves and dependency matrix: hygiene, e2e fixes, gates, commit/push; Playwright runs serialized.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": ".omo/plans/clean-and-test-before-github.md:48-69",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 2416
+  },
+  {
+    "id": "CP-06",
+    "file": ".omo/plans/clean-and-test-before-github.md",
+    "bytes": 38105,
+    "autoLoaded": false,
+    "claim": "Twelve tasks with exact file targets, QA commands, and acceptance criteria (gitignore, docs, env, diagnosis, fixes, gates, commit, push).",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": ".omo/plans/clean-and-test-before-github.md:71-182",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 26355
+  },
+  {
+    "id": "CP-07",
+    "file": ".omo/plans/clean-and-test-before-github.md",
+    "bytes": 38105,
+    "autoLoaded": false,
+    "claim": "Final verification wave F1-F4 requires plan compliance, code quality, manual QA, and scope fidelity.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": ".omo/plans/clean-and-test-before-github.md:184-189",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 659
+  },
+  {
+    "id": "CP-08",
+    "file": ".omo/plans/clean-and-test-before-github.md",
+    "bytes": 38105,
+    "autoLoaded": false,
+    "claim": "Commit strategy: four explicit-path commits; no amend/force-push; push origin master last.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": ".omo/plans/clean-and-test-before-github.md:191-203",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 3074
+  },
+  {
+    "id": "EP-01",
+    "file": ".omo/plans/e2e-suite-speedup.md",
+    "bytes": 17805,
+    "autoLoaded": false,
+    "claim": "Goal: cut warm e2e from ~10 min to 30-60s using a production build, 4 workers, fail-fast readiness.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": ".omo/plans/e2e-suite-speedup.md:5-13; completed historical plan",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 1272
+  },
+  {
+    "id": "EP-02",
+    "file": ".omo/plans/e2e-suite-speedup.md",
+    "bytes": 17805,
+    "autoLoaded": false,
+    "claim": "Scope: add /api/e2e-mock-status, batch helpers, trim counts, update TESTING.md, verify cold/warm.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": ".omo/plans/e2e-suite-speedup.md:21-37; src/app/api/e2e-mock-status/route.ts; test/e2e/helpers.ts",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 1908
+  },
+  {
+    "id": "EP-03",
+    "file": ".omo/plans/e2e-suite-speedup.md",
+    "bytes": 17805,
+    "autoLoaded": false,
+    "claim": "Guardrails: do not edit playwright.config, count-sensitive tests, production code, unit tests, or add deps; no networkidle.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": ".omo/plans/e2e-suite-speedup.md:29-37",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 1484
+  },
+  {
+    "id": "EP-04",
+    "file": ".omo/plans/e2e-suite-speedup.md",
+    "bytes": 17805,
+    "autoLoaded": false,
+    "claim": "Verification strategy is test-after using Playwright/Vitest with evidence under .omo/evidence.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": ".omo/plans/e2e-suite-speedup.md:39-42",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 742
+  },
+  {
+    "id": "EP-05",
+    "file": ".omo/plans/e2e-suite-speedup.md",
+    "bytes": 17805,
+    "autoLoaded": false,
+    "claim": "Parallel waves T1-T5 with a dependency matrix and F1-F4 review wave.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": ".omo/plans/e2e-suite-speedup.md:44-58",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 1166
+  },
+  {
+    "id": "EP-06",
+    "file": ".omo/plans/e2e-suite-speedup.md",
+    "bytes": 17805,
+    "autoLoaded": false,
+    "claim": "Five todos with exact acceptance criteria and curl/Playwright QA commands.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": ".omo/plans/e2e-suite-speedup.md:60-108",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 9008
+  },
+  {
+    "id": "EP-07",
+    "file": ".omo/plans/e2e-suite-speedup.md",
+    "bytes": 17805,
+    "autoLoaded": false,
+    "claim": "Final review requires compliance, quality, manual QA, and scope fidelity; commit in five conventional commits.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": ".omo/plans/e2e-suite-speedup.md:110-123",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 1484
+  },
+  {
+    "id": "EP-08",
+    "file": ".omo/plans/e2e-suite-speedup.md",
+    "bytes": 17805,
+    "autoLoaded": false,
+    "claim": "Success: warm e2e 30-60s, no 100s hangs, 3 green runs, gates clean, TESTING.md accurate.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": ".omo/plans/e2e-suite-speedup.md:125-130",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 741
+  },
+  {
+    "id": "CD-01",
+    "file": ".omo/drafts/clean-and-test-before-github.md",
+    "bytes": 9827,
+    "autoLoaded": false,
+    "claim": "Frontmatter says intent unclear, review required, plan awaiting approval.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": ".omo/drafts/clean-and-test-before-github.md:1-32",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 702
+  },
+  {
+    "id": "CD-02",
+    "file": ".omo/drafts/clean-and-test-before-github.md",
+    "bytes": 9827,
+    "autoLoaded": false,
+    "claim": "Components: repo hygiene, e2e green, gates green, commit/push.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": ".omo/drafts/clean-and-test-before-github.md:36-45",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 501
+  },
+  {
+    "id": "CD-03",
+    "file": ".omo/drafts/clean-and-test-before-github.md",
+    "bytes": 9827,
+    "autoLoaded": false,
+    "claim": "Adopted assumptions: clean means gitignore/secrets/docs; everything tested means six gates; 3-4 conventional commits; push; no new tooling or history rewrite.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": ".omo/drafts/clean-and-test-before-github.md:47-59",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 1203
+  },
+  {
+    "id": "CD-04",
+    "file": ".omo/drafts/clean-and-test-before-github.md",
+    "bytes": 9827,
+    "autoLoaded": false,
+    "claim": "Findings: six gates baseline, 20 e2e failures, git hygiene, pending change themes, doc inconsistencies.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": ".omo/drafts/clean-and-test-before-github.md:61-101",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 4312
+  },
+  {
+    "id": "CD-05",
+    "file": ".omo/drafts/clean-and-test-before-github.md",
+    "bytes": 9827,
+    "autoLoaded": false,
+    "claim": "Decisions D1-D5: fix e2e, gitignore .omo, 3-4 commits, push, no adjacent scope; approval/review receipts.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": ".omo/drafts/clean-and-test-before-github.md:103-139",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 3109
+  },
+  {
+    "id": "ED-01",
+    "file": ".omo/drafts/e2e-suite-speedup.md",
+    "bytes": 10472,
+    "autoLoaded": false,
+    "claim": "Frontmatter: awaiting approval; approach is verify config, add route, batch helpers, trim counts, update docs, verify.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": ".omo/drafts/e2e-suite-speedup.md:1-21",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 1097
+  },
+  {
+    "id": "ED-02",
+    "file": ".omo/drafts/e2e-suite-speedup.md",
+    "bytes": 10472,
+    "autoLoaded": false,
+    "claim": "Assumptions: trim accessibility, keep Restart/Cram Sheet at 10, replace sleeps with polls/rAF, keep matching tests.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": ".omo/drafts/e2e-suite-speedup.md:23-35",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 1795
+  },
+  {
+    "id": "ED-03",
+    "file": ".omo/drafts/e2e-suite-speedup.md",
+    "bytes": 10472,
+    "autoLoaded": false,
+    "claim": "Findings: config target state, missing route, mock clamp 1-8, DB queries scoped, mock stores, mock gates, sleeps.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": ".omo/drafts/e2e-suite-speedup.md:37-50; src/ai/llm.ts:667-683; src/app/actions.ts",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 3690
+  },
+  {
+    "id": "ED-04",
+    "file": ".omo/drafts/e2e-suite-speedup.md",
+    "bytes": 10472,
+    "autoLoaded": false,
+    "claim": "Decisions and scope IN/OUT with exact call-site matrix and commit plan.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": ".omo/drafts/e2e-suite-speedup.md:52-88",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 3890
+  },
+  {
+    "id": "EV-01",
+    "file": ".omo/evidence/e2e-diagnosis.md",
+    "bytes": 6085,
+    "autoLoaded": false,
+    "claim": "Full run 2026-08-16: 66 tests, 20 failed/46 passed, 13.6m.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": ".omo/evidence/e2e-diagnosis.md:3",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 406
+  },
+  {
+    "id": "EV-02",
+    "file": ".omo/evidence/e2e-diagnosis.md",
+    "bytes": 6085,
+    "autoLoaded": false,
+    "claim": "Cluster A shared-page timeouts caused by div[class*=break-all] selector vs <p>; latent Quiz Active heading bug.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": ".omo/evidence/e2e-diagnosis.md:6-17",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 1318
+  },
+  {
+    "id": "EV-03",
+    "file": ".omo/evidence/e2e-diagnosis.md",
+    "bytes": 6085,
+    "autoLoaded": false,
+    "claim": "Cluster B focus timeouts because Regenerate/Start Over only render in ScoreCard; Radix tab unmount secondary bug.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": ".omo/evidence/e2e-diagnosis.md:19-27",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 1014
+  },
+  {
+    "id": "EV-04",
+    "file": ".omo/evidence/e2e-diagnosis.md",
+    "bytes": 6085,
+    "autoLoaded": false,
+    "claim": "Cluster C nine UI assertions and Cluster D hydration race with root causes/fixes.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": ".omo/evidence/e2e-diagnosis.md:29-46",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 2434
+  },
+  {
+    "id": "EV-05",
+    "file": ".omo/evidence/e2e-diagnosis.md",
+    "bytes": 6085,
+    "autoLoaded": false,
+    "claim": "Cluster E history timeouts because New Quiz re-shows completed ScoreCard; click Start Over first; verification order A-E.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": ".omo/evidence/e2e-diagnosis.md:48-58",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 913
+  },
+  {
+    "id": "LN-01",
+    "file": ".omo/notepads/e2e-suite-speedup/learnings.md",
+    "bytes": 5207,
+    "autoLoaded": false,
+    "claim": "Helper changes: generateQuiz(count), allInnerTexts batching, match semantics preserved.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": ".omo/notepads/e2e-suite-speedup/learnings.md:9-15; test/e2e/helpers.ts:49-171",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 1202
+  },
+  {
+    "id": "LN-02",
+    "file": ".omo/notepads/e2e-suite-speedup/learnings.md",
+    "bytes": 5207,
+    "autoLoaded": false,
+    "claim": "TESTING.md architecture update: production build, readiness probe, workers, ~30-60s warm.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": ".omo/notepads/e2e-suite-speedup/learnings.md:19-24; TESTING.md:95-110",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 901
+  },
+  {
+    "id": "LN-03",
+    "file": ".omo/notepads/e2e-suite-speedup/learnings.md",
+    "bytes": 5207,
+    "autoLoaded": false,
+    "claim": "Count trimming matrix across five spec files and deterministic sleep replacements.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": ".omo/notepads/e2e-suite-speedup/learnings.md:28-43",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 2203
+  },
+  {
+    "id": "LN-04",
+    "file": ".omo/notepads/e2e-suite-speedup/learnings.md",
+    "bytes": 5207,
+    "autoLoaded": false,
+    "claim": "Correction: undefined passed to a default param becomes 3, so Restart must pass 10; four green runs; linters did not flag shadowing.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": ".omo/notepads/e2e-suite-speedup/learnings.md:47-53",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 901
+  },
+  {
+    "id": "DN-01",
+    "file": ".omo/notepads/e2e-suite-speedup/decisions.md",
+    "bytes": 193,
+    "autoLoaded": false,
+    "claim": "Auto-scaffolded placeholder; no decisions recorded.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": ".omo/notepads/e2e-suite-speedup/decisions.md:1-7",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 193
+  },
+  {
+    "id": "IN-01",
+    "file": ".omo/notepads/e2e-suite-speedup/issues.md",
+    "bytes": 175,
+    "autoLoaded": false,
+    "claim": "Auto-scaffolded placeholder; no issues recorded.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": ".omo/notepads/e2e-suite-speedup/issues.md:1-7",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 175
+  },
+  {
+    "id": "PN-01",
+    "file": ".omo/notepads/e2e-suite-speedup/problems.md",
+    "bytes": 194,
+    "autoLoaded": false,
+    "claim": "Auto-scaffolded placeholder; no problems recorded.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": ".omo/notepads/e2e-suite-speedup/problems.md:1-7",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 194
+  },
+  {
+    "id": "BM-01",
+    "file": "benchmarks/opencode-latency/REPORT.md",
+    "bytes": 11627,
+    "autoLoaded": false,
+    "claim": "DeepSeek V4.1 Flash with thinking disabled was fastest; app sends no thinking setting and inherits defaults.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "benchmarks/opencode-latency/REPORT.md:3-5,58",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 902
+  },
+  {
+    "id": "BM-02",
+    "file": "benchmarks/opencode-latency/REPORT.md",
+    "bytes": 11627,
+    "autoLoaded": false,
+    "claim": "Method: commit e14ae72, 90k-char source, 20 MC questions, three parallel calls, two runs per config, sequential configs.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": "benchmarks/opencode-latency/REPORT.md:7-19",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 1403
+  },
+  {
+    "id": "BM-03",
+    "file": "benchmarks/opencode-latency/REPORT.md",
+    "bytes": 11627,
+    "autoLoaded": false,
+    "claim": "Results: means 22.24s DeepSeek default, 28.01s Muse, 8.89s DeepSeek non-thinking; reasoning token tables.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": "benchmarks/opencode-latency/REPORT.md:21-41",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 1804
+  },
+  {
+    "id": "BM-04",
+    "file": "benchmarks/opencode-latency/REPORT.md",
+    "bytes": 11627,
+    "autoLoaded": false,
+    "claim": "Streaming probes and code findings: timeout body bug fixed locally, reasoning uncontrolled, batching latency waves, no partial results, cancel does not abort, incomplete quizzes accepted, long docs sampled, no CPU bottleneck, output limits.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": "benchmarks/opencode-latency/REPORT.md:43-65",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 5212
+  },
+  {
+    "id": "BM-05",
+    "file": "benchmarks/opencode-latency/REPORT.md",
+    "bytes": 11627,
+    "autoLoaded": false,
+    "claim": "Optimization order: keep timeout fix, evaluate non-thinking mode, keep concurrency cap, add progress, per-stage timing, benchmark output caps, telemetry.",
+    "class": "judgment",
+    "judgmentConcise": false,
+    "evidence": "benchmarks/opencode-latency/REPORT.md:67-75",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 1203
+  },
+  {
+    "id": "BM-06",
+    "file": "benchmarks/opencode-latency/REPORT.md",
+    "bytes": 11627,
+    "autoLoaded": false,
+    "claim": "Reproduce via npm run evals and npm test; nothing was committed; verification was 122 unit tests plus gates.",
+    "class": "judgment",
+    "judgmentConcise": true,
+    "evidence": "benchmarks/opencode-latency/REPORT.md:85-97",
+    "enforcement": {
+      "kind": "none",
+      "target": "",
+      "exists": false
+    },
+    "claimBytes": 1103
+  }
+]

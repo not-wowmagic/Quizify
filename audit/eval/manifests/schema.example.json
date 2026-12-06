@@ -1,0 +1,40 @@
+{
+  "$comment": "Schema example. Every key here is optional except conditions and its files/delete overlays. The loader ignores $comment. Replace placeholder text and set baseSha before a real worker run.",
+  "baseSha": "0000000000000000000000000000000000000000",
+  "baseRef": "master",
+  "workerModel": "opencode-go/deepseek-v4.1-flash",
+  "judgeModel": "openai/gpt-5.5",
+  "judgeFallbackModels": ["opencode-go/kimi-k3.1-pro"],
+  "workerTimeoutMs": 1200000,
+  "judgeTimeoutMs": 480000,
+  "probeTimeoutMs": 600000,
+  "copyUntracked": [".env.local", "next-env.d.ts"],
+  "auth": {
+    "authJson": "C:/Users/Gab/.local/share/opencode/auth.json",
+    "apiKeyEnvFile": ".env.local",
+    "apiKeyEnv": "OPENCODE_API_KEY",
+    "providers": ["opencode-go", "opencode"]
+  },
+  "probes": {
+    "byTask": {
+      "T1": "probes/t1.probes.json",
+      "T2": "probes/t2.probes.json"
+    },
+    "default": null
+  },
+  "conditions": {
+    "A": {
+      "label": "full docs",
+      "files": {
+        "AGENTS.md": { "fromRepo": "AGENTS.md" },
+        "CLAUDE.md": { "fromRepo": "CLAUDE.md", "optional": true },
+        "docs/example.md": { "fromBase": "docs/example.md" },
+        "notes/local.md": { "fromFile": "../variants/local.md", "optional": true },
+        "config/generated.json": { "value": { "example": true } }
+      },
+      "delete": ["README.md", ".omo", "docs/old/**"],
+      "copyFromRepo": [{ "from": ".omo", "to": ".omo" }],
+      "probe": { "repoMarker": "Quizify" }
+    }
+  }
+}
