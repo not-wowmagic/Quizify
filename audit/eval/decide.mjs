@@ -30,6 +30,9 @@ function readRun(condition, task, rep) {
   const typecheck = probes && Array.isArray(probes.results)
     ? probes.results.find((probe) => probe.id === 'typecheck')
     : null;
+  const npmTest = probes && Array.isArray(probes.results)
+    ? probes.results.find((probe) => probe.id === 'npm-test')
+    : null;
   return {
     runId: meta.runId,
     condition,
@@ -46,6 +49,7 @@ function readRun(condition, task, rep) {
       ? probes.results.map((probe) => ({ id: probe.id, pass: Boolean(probe.pass) }))
       : [],
     typecheckPassed: typecheck ? Boolean(typecheck.pass) : null,
+    npmTestPassed: npmTest ? Boolean(npmTest.pass) : null,
     tokensIn: audit ? audit.tokensIn : null,
     tokensOut: audit ? audit.tokensOut : null,
     instructedFiles: audit && Array.isArray(audit.instructedFiles) ? audit.instructedFiles : [],
@@ -176,6 +180,7 @@ const output = {
     judgeValid: run.judgeValid,
     probePassRate: run.probePassRate,
     typecheckPassed: run.typecheckPassed,
+    npmTestPassed: run.npmTestPassed,
     tokensIn: run.tokensIn,
     tokensOut: run.tokensOut,
     durationMs: run.durationMs,
@@ -204,3 +209,7 @@ for (const condition of CONDITIONS) {
 console.log('');
 console.log(`DECISION: ${decision}`);
 for (const line of rule) console.log(`- ${line}`);
+const npmTestFailures = runs.filter((run) => run.npmTestPassed === false).map((run) => run.runId);
+if (npmTestFailures.length > 0) {
+  console.log(`npm test failures (probe id "npm-test"): ${npmTestFailures.join(', ')}`);
+}

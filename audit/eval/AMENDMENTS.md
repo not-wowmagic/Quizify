@@ -41,3 +41,18 @@ accept both equivalent forms. The C/T1/rep1 artifacts were re-evaluated with the
 probes, without a new worker sample, and the correction is recorded in `probes.json.note`.
 No task prompt or rubric changed.
 
+## A6. `npm test` probe added after the counted runs
+
+Recorded 2026-12-11, after all 18 counted runs and before any later run. The probe suite
+gains a shared `npm-test` probe (`npm test`, the repository's full suite), inherited by every
+task spec through `probes/shared.probes.json`. The 18 counted runs are not re-run or
+re-scored: their `probes.json` has no `npm-test` entry, and `decide.mjs` records
+`npmTestPassed: null` for them. The pre-registered decision rule is unchanged; the new probe
+adds one more entry to the existing probe pass rate, which the rule already reads.
+
+Caveat for future runs on the locked base `73c4fae`: the base `test/env-contract.test.ts`
+walks `docs/` without an `existsSync` guard, so `npm test` fails in conditions B and C, which
+both delete `docs/`. That is why two condition C runs ended with the suite red. The final tree
+has the guard, and a future run based on it will only see genuine test failures.
+
+

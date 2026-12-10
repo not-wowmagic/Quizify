@@ -1,4 +1,5 @@
 {
+  "extends": "shared.probes.json",
   "copy": [
     { "from": "probes/t2.probe.test.tsx", "to": ".eval-probes/t2.probe.test.tsx" },
     { "from": "probes/vitest.probes.config.mts", "to": ".eval-probes/vitest.probes.config.mts" }
@@ -16,18 +17,6 @@
       "expectedExit": 0,
       "stdoutRegex": "Tests\\s+\\d+ passed",
       "timeoutMs": 300000
-    },
-    {
-      "id": "typecheck",
-      "cmd": [
-        "node",
-        "node_modules/typescript/bin/tsc",
-        "--noEmit",
-        "-p",
-        "tsconfig.json"
-      ],
-      "expectedExit": 0,
-      "timeoutMs": 600000
     }
   ]
 }

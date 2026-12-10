@@ -33,6 +33,14 @@ function readOptional(p) {
   return exists(p) ? readJson(p) : null;
 }
 
+function probePassed(probes, id) {
+  const probe =
+    probes && Array.isArray(probes.results)
+      ? probes.results.find((entry) => entry.id === id)
+      : null;
+  return probe ? Boolean(probe.pass) : null;
+}
+
 function fmt(value, digits = 2) {
   return value === null || value === undefined ? '-' : String(round(value, digits));
 }
@@ -62,6 +70,7 @@ function main() {
       probePassRate: probes && !probes.skipped ? probes.passRate : null,
       probesPassed: probes && !probes.skipped ? probes.passed : null,
       probesTotal: probes && !probes.skipped ? probes.total : null,
+      npmTestPassed: probePassed(probes, 'npm-test'),
       leakedGlobalInstructions:
         isolation && isolation.leakedGlobalInstructions !== undefined
           ? isolation.leakedGlobalInstructions
@@ -139,7 +148,7 @@ function main() {
     return;
   }
 
-  const header = ['run', 'task', 'cond', 'rep', 'score', 'probes', 'tokens in/out', 'leak', 'judge'];
+  const header = ['run', 'task', 'cond', 'rep', 'score', 'probes', 'npm test', 'tokens in/out', 'leak', 'judge'];
   const rows = runs.map((r) => [
     r.runId,
     r.task,
@@ -147,6 +156,7 @@ function main() {
     String(r.rep),
     r.judgeValid ? `${fmt(r.score, 1)}/10` : 'invalid',
     r.probesTotal ? `${r.probesPassed}/${r.probesTotal}` : '-',
+    r.npmTestPassed === true ? 'pass' : r.npmTestPassed === false ? 'FAIL' : '-',
     `${fmt(r.tokensIn, 0)}/${fmt(r.tokensOut, 0)}`,
     r.leakedGlobalInstructions === true ? 'LEAK' : r.leakedGlobalInstructions === false ? 'ok' : '-',
     r.judgeModel || '-',

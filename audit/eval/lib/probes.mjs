@@ -22,6 +22,42 @@ function expand(value, vars) {
   return out;
 }
 
+// A spec may name one or more base specs in `extends`, resolved relative to the
+// file that names them. Base probes run first; a child probe with the same id
+// replaces the base one in place, and copies are concatenated.
+function resolveSpec(specPath, seen = new Set()) {
+  const abs = path.resolve(specPath);
+  if (!exists(abs)) throw new Error(`Probe spec not found: ${abs}`);
+  if (seen.has(abs)) throw new Error(`Probe spec extends cycle at ${abs}`);
+  const spec = readJson(abs);
+  if (Array.isArray(spec)) return { probes: spec, copy: [], chain: [abs] };
+
+  const parents =
+    spec.extends === undefined
+      ? []
+      : Array.isArray(spec.extends)
+        ? spec.extends
+        : [spec.extends];
+  const copy = [];
+  const byId = new Map();
+  const anonymous = [];
+  const chain = [abs];
+  for (const ref of parents) {
+    const parent = resolveSpec(path.resolve(path.dirname(abs), String(ref)), new Set(seen).add(abs));
+    chain.push(...parent.chain);
+    copy.push(...parent.copy);
+    for (const probe of parent.probes) {
+      if (probe && probe.id) byId.set(probe.id, probe);
+      else anonymous.push(probe);
+    }
+  }
+  for (const probe of spec.probes || []) {
+    if (probe && probe.id) byId.set(probe.id, probe);
+    else anonymous.push(probe);
+  }
+  return { probes: [...byId.values(), ...anonymous], copy: [...copy, ...(spec.copy || [])], chain };
+}
+
 function copyIntoWorktree({ evalDir, worktree, copy }) {
   const copied = [];
   for (const entry of copy || []) {
@@ -59,9 +95,9 @@ export async function runProbes({
     return skipped;
   }
 
-  const spec = readJson(specPath);
-  const probes = Array.isArray(spec) ? spec : spec.probes || [];
-  const copied = copyIntoWorktree({ evalDir, worktree, copy: spec.copy || [] });
+  const spec = resolveSpec(specPath);
+  const probes = spec.probes;
+  const copied = copyIntoWorktree({ evalDir, worktree, copy: spec.copy });
   const vars = {
     WORKTREE: worktree,
     EVAL_DIR: evalDir,
@@ -168,6 +204,7 @@ export async function runProbes({
   const out = {
     skipped: false,
     specPath,
+    specChain: spec.chain,
     total: results.length,
     passed,
     passRate: results.length > 0 ? passed / results.length : null,

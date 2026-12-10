@@ -266,7 +266,7 @@ always normalized to 0-10.
 
 ## Probes
 
-A spec is JSON with optional `copy` and `probes`:
+A spec is JSON with optional `extends`, `copy` and `probes`:
 
 ```json
 {
@@ -289,6 +289,17 @@ do not enter the judged diff. `stdoutRegex` is tested against stdout + stderr,
 `stderrRegex` against stderr only. A probe passes when the exit code matches,
 it did not time out, and both regexes match. Full output is saved to
 `probe-<id>.log`.
+
+`extends` names one or more base specs, resolved relative to the file that names
+them. Base probes run first and a child probe with the same id replaces the base
+one, so a task can override a gate without losing the rest. `shared.probes.json`
+holds the gates every task inherits: `typecheck` and `npm-test`, which runs the
+repository's full `npm test` suite (a shell string, because `npm` is a `.cmd`
+shim on Windows). Task specs such as `t1.probes.json` extend it and add their
+targeted behaviour test. Probe results, including `npm-test`, are written to
+`probes.json` and summarised as `meta.probes`; `report.mjs` shows a `npm test`
+column and `decide.mjs` records `npmTestPassed` per run (`null` for the 18 runs
+that predate the probe).
 
 ## Smoke proof
 
