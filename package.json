@@ -11,6 +11,7 @@
     "start": "next start",
     "lint": "eslint .",
     "lint:ox": "oxlint",
+    "lint:rules": "node scripts/lint-rules-smoke.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",

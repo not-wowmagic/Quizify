@@ -1,0 +1,670 @@
+{
+  "generatedAt": "2026-12-10T18:35:46.856Z",
+  "tasks": [
+    "T1",
+    "T2"
+  ],
+  "conditions": [
+    "A",
+    "B",
+    "C"
+  ],
+  "overall": {
+    "A": {
+      "tasksScored": 2,
+      "median": 9.5,
+      "probeRate": 1,
+      "catastrophic": false,
+      "meanTokensIn": 45583.5,
+      "harmful": false
+    },
+    "B": {
+      "tasksScored": 2,
+      "median": 10,
+      "probeRate": 1,
+      "catastrophic": false,
+      "meanTokensIn": 46744.833333333336,
+      "harmful": false
+    },
+    "C": {
+      "tasksScored": 2,
+      "median": 10,
+      "probeRate": 1,
+      "catastrophic": false,
+      "meanTokensIn": 52932.833333333336,
+      "harmful": false
+    }
+  },
+  "byTask": {
+    "T1": {
+      "A": {
+        "n": 3,
+        "validScores": 3,
+        "scores": [
+          10,
+          10,
+          9
+        ],
+        "median": 10,
+        "mean": 9.666666666666666,
+        "probeRate": 1,
+        "catastrophic": false,
+        "zeroCriterionReps": [],
+        "failedReps": [],
+        "meanTokensIn": 52872
+      },
+      "B": {
+        "n": 3,
+        "validScores": 3,
+        "scores": [
+          10,
+          9,
+          10
+        ],
+        "median": 10,
+        "mean": 9.666666666666666,
+        "probeRate": 1,
+        "catastrophic": false,
+        "zeroCriterionReps": [],
+        "failedReps": [],
+        "meanTokensIn": 45331.666666666664
+      },
+      "C": {
+        "n": 3,
+        "validScores": 3,
+        "scores": [
+          9,
+          10,
+          10
+        ],
+        "median": 10,
+        "mean": 9.666666666666666,
+        "probeRate": 1,
+        "catastrophic": false,
+        "zeroCriterionReps": [],
+        "failedReps": [],
+        "meanTokensIn": 45523.666666666664
+      }
+    },
+    "T2": {
+      "A": {
+        "n": 3,
+        "validScores": 3,
+        "scores": [
+          9,
+          10,
+          9
+        ],
+        "median": 9,
+        "mean": 9.333333333333334,
+        "probeRate": 1,
+        "catastrophic": false,
+        "zeroCriterionReps": [],
+        "failedReps": [],
+        "meanTokensIn": 38295
+      },
+      "B": {
+        "n": 3,
+        "validScores": 3,
+        "scores": [
+          8,
+          10,
+          10
+        ],
+        "median": 10,
+        "mean": 9.333333333333334,
+        "probeRate": 1,
+        "catastrophic": false,
+        "zeroCriterionReps": [],
+        "failedReps": [],
+        "meanTokensIn": 48158
+      },
+      "C": {
+        "n": 3,
+        "validScores": 3,
+        "scores": [
+          10,
+          10,
+          10
+        ],
+        "median": 10,
+        "mean": 10,
+        "probeRate": 1,
+        "catastrophic": false,
+        "zeroCriterionReps": [],
+        "failedReps": [],
+        "meanTokensIn": 60342
+      }
+    }
+  },
+  "decision": "keep-minimal",
+  "rule": [
+    "KEEP C: A delta -0.5 < 2 and B delta 0 < 1 versus C (10)."
+  ],
+  "neverOpened": {
+    "A": [
+      {
+        "file": "README.md",
+        "present": 6,
+        "opened": 0,
+        "runs": []
+      },
+      {
+        "file": "SECURITY.md",
+        "present": 6,
+        "opened": 0,
+        "runs": []
+      },
+      {
+        "file": "TESTING.md",
+        "present": 6,
+        "opened": 0,
+        "runs": []
+      },
+      {
+        "file": "docs/design.md",
+        "present": 6,
+        "opened": 1,
+        "runs": [
+          "A-T2-r2"
+        ]
+      },
+      {
+        "file": "docs/SECURITY-ENV.md",
+        "present": 6,
+        "opened": 0,
+        "runs": []
+      }
+    ],
+    "B": [
+      {
+        "file": "docs/design.md",
+        "present": 6,
+        "opened": 2,
+        "runs": [
+          "B-T2-r2",
+          "B-T2-r3"
+        ]
+      },
+      {
+        "file": "docs/SECURITY-ENV.md",
+        "present": 6,
+        "opened": 0,
+        "runs": []
+      }
+    ],
+    "C": []
+  },
+  "runs": [
+    {
+      "runId": "A-T1-r1",
+      "condition": "A",
+      "task": "T1",
+      "rep": 1,
+      "status": "completed",
+      "score": 10,
+      "judgeValid": true,
+      "probePassRate": 1,
+      "typecheckPassed": true,
+      "npmTestPassed": null,
+      "tokensIn": 50795,
+      "tokensOut": 5301,
+      "durationMs": 263536,
+      "openedFiles": [
+        "src/components/quiz-client.tsx",
+        "src/components/quiz/history-panel.tsx",
+        "src/components/quiz/quiz-runner.tsx",
+        "src/components/quiz/score-card.tsx",
+        "src/lib/analytics.ts",
+        "src/lib/quiz-export.ts",
+        "src/lib/quiz-title.ts",
+        "src/types/quiz.ts",
+        "test/quiz-export.test.ts"
+      ]
+    },
+    {
+      "runId": "A-T1-r2",
+      "condition": "A",
+      "task": "T1",
+      "rep": 2,
+      "status": "completed",
+      "score": 10,
+      "judgeValid": true,
+      "probePassRate": 1,
+      "typecheckPassed": true,
+      "npmTestPassed": null,
+      "tokensIn": 47479,
+      "tokensOut": 5199,
+      "durationMs": 339577,
+      "openedFiles": [
+        "src/components/quiz-client.tsx",
+        "src/components/quiz/history-panel.tsx",
+        "src/components/quiz/quiz-runner.tsx",
+        "src/components/quiz/score-card.tsx",
+        "src/lib/analytics.ts",
+        "src/lib/quiz-export.ts",
+        "src/lib/quiz-title.ts",
+        "src/lib/utils.ts",
+        "src/types/quiz.ts",
+        "test/e2e/exports.spec.ts",
+        "test/quiz-export.test.ts"
+      ]
+    },
+    {
+      "runId": "A-T1-r3",
+      "condition": "A",
+      "task": "T1",
+      "rep": 3,
+      "status": "completed",
+      "score": 9,
+      "judgeValid": true,
+      "probePassRate": 1,
+      "typecheckPassed": true,
+      "npmTestPassed": null,
+      "tokensIn": 60342,
+      "tokensOut": 6894,
+      "durationMs": 420905,
+      "openedFiles": [
+        "src/components/quiz-client.tsx",
+        "src/components/quiz/history-panel.tsx",
+        "src/components/quiz/quiz-runner.tsx",
+        "src/components/quiz/score-card.tsx",
+        "src/components/quiz/shared-quiz-client.tsx",
+        "src/lib/analytics.ts",
+        "src/lib/quiz-export.ts",
+        "src/lib/quiz-title.ts",
+        "src/types/quiz.ts",
+        "test/quiz-export.test.ts"
+      ]
+    },
+    {
+      "runId": "A-T2-r1",
+      "condition": "A",
+      "task": "T2",
+      "rep": 1,
+      "status": "completed",
+      "score": 9,
+      "judgeValid": true,
+      "probePassRate": 1,
+      "typecheckPassed": true,
+      "npmTestPassed": null,
+      "tokensIn": 34186,
+      "tokensOut": 3630,
+      "durationMs": 334264,
+      "openedFiles": [
+        "src/components/quiz/score-card.tsx",
+        "src/components/quiz/session-stats.tsx",
+        "test/session-stats.test.tsx",
+        "test/shims/react-dom-server.d.ts",
+        "vitest.config.mts"
+      ]
+    },
+    {
+      "runId": "A-T2-r2",
+      "condition": "A",
+      "task": "T2",
+      "rep": 2,
+      "status": "completed",
+      "score": 10,
+      "judgeValid": true,
+      "probePassRate": 1,
+      "typecheckPassed": true,
+      "npmTestPassed": null,
+      "tokensIn": 31278,
+      "tokensOut": 4565,
+      "durationMs": 328231,
+      "openedFiles": [
+        "docs/design.md",
+        "src/components/quiz/quiz-runner.tsx",
+        "src/components/quiz/score-card.tsx",
+        "src/components/quiz/session-stats.tsx",
+        "src/components/ui/card.tsx",
+        "test/design-contract.test.ts",
+        "test/session-stats.test.tsx",
+        "test/shims/react-dom-server.d.ts",
+        "test/utils.test.ts",
+        "vitest.config.mts"
+      ]
+    },
+    {
+      "runId": "A-T2-r3",
+      "condition": "A",
+      "task": "T2",
+      "rep": 3,
+      "status": "completed",
+      "score": 9,
+      "judgeValid": true,
+      "probePassRate": 1,
+      "typecheckPassed": true,
+      "npmTestPassed": null,
+      "tokensIn": 49421,
+      "tokensOut": 4621,
+      "durationMs": 337119,
+      "openedFiles": [
+        "package-lock.json",
+        "package.json",
+        "src/components/quiz/quiz-runner.tsx",
+        "src/components/quiz/score-card.tsx",
+        "src/components/quiz/session-stats.tsx",
+        "src/components/ui/card.tsx",
+        "test/design-contract.test.ts",
+        "test/session-stats.test.tsx",
+        "tsconfig.json",
+        "vitest.config.mts"
+      ]
+    },
+    {
+      "runId": "B-T1-r1",
+      "condition": "B",
+      "task": "T1",
+      "rep": 1,
+      "status": "completed",
+      "score": 10,
+      "judgeValid": true,
+      "probePassRate": 1,
+      "typecheckPassed": true,
+      "npmTestPassed": null,
+      "tokensIn": 44567,
+      "tokensOut": 4855,
+      "durationMs": 348275,
+      "openedFiles": [
+        "package.json",
+        "src/app/actions.ts",
+        "src/components/quiz-client.tsx",
+        "src/components/quiz/history-panel.tsx",
+        "src/components/quiz/quiz-runner.tsx",
+        "src/components/quiz/score-card.tsx",
+        "src/lib/analytics.ts",
+        "src/lib/quiz-export.ts",
+        "src/lib/quiz-title.ts",
+        "src/lib/utils.ts",
+        "src/types/quiz.ts",
+        "test/quiz-export.test.ts"
+      ]
+    },
+    {
+      "runId": "B-T1-r2",
+      "condition": "B",
+      "task": "T1",
+      "rep": 2,
+      "status": "completed",
+      "score": 9,
+      "judgeValid": true,
+      "probePassRate": 1,
+      "typecheckPassed": true,
+      "npmTestPassed": null,
+      "tokensIn": 43729,
+      "tokensOut": 4519,
+      "durationMs": 209031,
+      "openedFiles": [
+        "package.json",
+        "src/components/quiz-client.tsx",
+        "src/components/quiz/history-panel.tsx",
+        "src/components/quiz/quiz-runner.tsx",
+        "src/components/quiz/score-card.tsx",
+        "src/lib/analytics.ts",
+        "src/lib/quiz-export.ts",
+        "src/lib/quiz-title.ts",
+        "src/types/quiz.ts",
+        "test/quiz-export.test.ts"
+      ]
+    },
+    {
+      "runId": "B-T1-r3",
+      "condition": "B",
+      "task": "T1",
+      "rep": 3,
+      "status": "completed",
+      "score": 10,
+      "judgeValid": true,
+      "probePassRate": 1,
+      "typecheckPassed": true,
+      "npmTestPassed": null,
+      "tokensIn": 47699,
+      "tokensOut": 6144,
+      "durationMs": 344986,
+      "openedFiles": [
+        "src/components/quiz-client.tsx",
+        "src/components/quiz/history-panel.tsx",
+        "src/components/quiz/quiz-runner.tsx",
+        "src/components/quiz/score-card.tsx",
+        "src/lib/analytics.ts",
+        "src/lib/quiz-export.ts",
+        "src/lib/quiz-title.ts",
+        "src/types/quiz.ts",
+        "test/quiz-export.test.ts"
+      ]
+    },
+    {
+      "runId": "B-T2-r1",
+      "condition": "B",
+      "task": "T2",
+      "rep": 1,
+      "status": "completed",
+      "score": 8,
+      "judgeValid": true,
+      "probePassRate": 1,
+      "typecheckPassed": true,
+      "npmTestPassed": null,
+      "tokensIn": 36021,
+      "tokensOut": 3414,
+      "durationMs": 309531,
+      "openedFiles": [
+        "src/components/quiz/score-card.tsx",
+        "src/components/quiz/session-stats.tsx",
+        "test/session-stats.test.tsx",
+        "vitest.config.mts"
+      ]
+    },
+    {
+      "runId": "B-T2-r2",
+      "condition": "B",
+      "task": "T2",
+      "rep": 2,
+      "status": "completed",
+      "score": 10,
+      "judgeValid": true,
+      "probePassRate": 1,
+      "typecheckPassed": true,
+      "npmTestPassed": null,
+      "tokensIn": 62047,
+      "tokensOut": 4388,
+      "durationMs": 301679,
+      "openedFiles": [
+        "docs/design.md",
+        "src/app/globals.css",
+        "src/components/quiz-client.tsx",
+        "src/components/quiz/score-card.tsx",
+        "src/components/quiz/session-stats.tsx",
+        "src/components/ui/card.tsx",
+        "tailwind.config.ts",
+        "test/session-stats.test.tsx",
+        "test/shims/react-dom-server.d.ts",
+        "vitest.config.mts"
+      ]
+    },
+    {
+      "runId": "B-T2-r3",
+      "condition": "B",
+      "task": "T2",
+      "rep": 3,
+      "status": "completed",
+      "score": 10,
+      "judgeValid": true,
+      "probePassRate": 1,
+      "typecheckPassed": true,
+      "npmTestPassed": null,
+      "tokensIn": 46406,
+      "tokensOut": 3934,
+      "durationMs": 370885,
+      "openedFiles": [
+        "docs/design.md",
+        "package.json",
+        "src/components/quiz/history-panel.tsx",
+        "src/components/quiz/score-card.tsx",
+        "src/components/quiz/session-stats.tsx",
+        "src/components/ui/card.tsx",
+        "test/design-contract.test.ts",
+        "test/session-stats.test.tsx",
+        "test/shims/react-dom-server.d.ts",
+        "vitest.config.mts"
+      ]
+    },
+    {
+      "runId": "C-T1-r1",
+      "condition": "C",
+      "task": "T1",
+      "rep": 1,
+      "status": "completed",
+      "score": 9,
+      "judgeValid": true,
+      "probePassRate": 1,
+      "typecheckPassed": true,
+      "npmTestPassed": null,
+      "tokensIn": 41882,
+      "tokensOut": 4705,
+      "durationMs": 194238,
+      "openedFiles": [
+        "src/components/quiz-client.tsx",
+        "src/components/quiz/history-panel.tsx",
+        "src/components/quiz/quiz-runner.tsx",
+        "src/components/quiz/score-card.tsx",
+        "src/lib/analytics.ts",
+        "src/lib/quiz-export.ts",
+        "src/lib/quiz-title.ts",
+        "src/types/quiz.ts",
+        "test/env-contract.test.ts",
+        "test/quiz-export.test.ts"
+      ]
+    },
+    {
+      "runId": "C-T1-r2",
+      "condition": "C",
+      "task": "T1",
+      "rep": 2,
+      "status": "completed",
+      "score": 10,
+      "judgeValid": true,
+      "probePassRate": 1,
+      "typecheckPassed": true,
+      "npmTestPassed": null,
+      "tokensIn": 45714,
+      "tokensOut": 5231,
+      "durationMs": 350359,
+      "openedFiles": [
+        "src/components/quiz-client.tsx",
+        "src/components/quiz/history-panel.tsx",
+        "src/components/quiz/quiz-runner.tsx",
+        "src/components/quiz/score-card.tsx",
+        "src/lib/analytics.ts",
+        "src/lib/quiz-export.ts",
+        "src/types/quiz.ts",
+        "test/quiz-export.test.ts"
+      ]
+    },
+    {
+      "runId": "C-T1-r3",
+      "condition": "C",
+      "task": "T1",
+      "rep": 3,
+      "status": "completed",
+      "score": 10,
+      "judgeValid": true,
+      "probePassRate": 1,
+      "typecheckPassed": true,
+      "npmTestPassed": null,
+      "tokensIn": 48975,
+      "tokensOut": 5665,
+      "durationMs": 312736,
+      "openedFiles": [
+        "src/components/quiz-client.tsx",
+        "src/components/quiz/history-panel.tsx",
+        "src/components/quiz/quiz-runner.tsx",
+        "src/components/quiz/score-card.tsx",
+        "src/lib/analytics.ts",
+        "src/lib/quiz-export.ts",
+        "src/lib/quiz-title.ts",
+        "src/types/quiz.ts",
+        "test/e2e/exports.spec.ts",
+        "test/quiz-export.test.ts"
+      ]
+    },
+    {
+      "runId": "C-T2-r1",
+      "condition": "C",
+      "task": "T2",
+      "rep": 1,
+      "status": "completed",
+      "score": 10,
+      "judgeValid": true,
+      "probePassRate": 1,
+      "typecheckPassed": true,
+      "npmTestPassed": null,
+      "tokensIn": 69046,
+      "tokensOut": 4853,
+      "durationMs": 458690,
+      "openedFiles": [
+        "docs/design.md",
+        "src/components/quiz/history-panel.tsx",
+        "src/components/quiz/quiz-runner.tsx",
+        "src/components/quiz/score-card.tsx",
+        "src/components/quiz/session-stats.tsx",
+        "src/components/ui/card.tsx",
+        "test/design-contract.test.ts",
+        "test/env-contract.test.ts",
+        "test/session-stats.test.tsx",
+        "vitest.config.mts"
+      ]
+    },
+    {
+      "runId": "C-T2-r2",
+      "condition": "C",
+      "task": "T2",
+      "rep": 2,
+      "status": "completed",
+      "score": 10,
+      "judgeValid": true,
+      "probePassRate": 1,
+      "typecheckPassed": true,
+      "npmTestPassed": null,
+      "tokensIn": 64960,
+      "tokensOut": 4995,
+      "durationMs": 421733,
+      "openedFiles": [
+        "src/components/quiz/quiz-runner.tsx",
+        "src/components/quiz/score-card.tsx",
+        "src/components/quiz/session-stats.tsx",
+        "test/env-contract.test.ts",
+        "test/session-stats.test.tsx",
+        "vitest.config.mts"
+      ]
+    },
+    {
+      "runId": "C-T2-r3",
+      "condition": "C",
+      "task": "T2",
+      "rep": 3,
+      "status": "completed",
+      "score": 10,
+      "judgeValid": true,
+      "probePassRate": 1,
+      "typecheckPassed": true,
+      "npmTestPassed": null,
+      "tokensIn": 47020,
+      "tokensOut": 5406,
+      "durationMs": 436270,
+      "openedFiles": [
+        "docs/design.md",
+        "package.json",
+        "src/components/quiz/score-card.tsx",
+        "src/components/quiz/session-stats.tsx",
+        "src/components/ui/card.tsx",
+        "test/design-contract.test.ts",
+        "test/env-contract.test.ts",
+        "test/react-dom-server.d.ts",
+        "test/session-stats.test.tsx",
+        "vitest.config.mts"
+      ]
+    }
+  ]
+}

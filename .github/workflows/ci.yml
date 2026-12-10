@@ -34,6 +34,9 @@ jobs:
       - name: Lint (Oxlint)
         run: npm run lint:ox
 
+      - name: Lint rule smoke test
+        run: npm run lint:rules
+
       - name: Unit tests
         run: npm test
 

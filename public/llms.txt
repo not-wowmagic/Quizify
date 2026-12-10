@@ -1,23 +1,12 @@
 # Quizify
 
-> Turn lecture notes, textbook excerpts, and study documents into interactive AI-generated quizzes in seconds. Supports PDF and DOCX uploads, multiple question formats, difficulty levels, AI explanations, and study summaries.
+> Quizify turns study material into interactive AI quizzes: upload a PDF or DOCX, paste text, load a URL, or scan a page, then generate questions and a summary.
 
-## What it does
-Quizify is a free web application that converts study material into interactive quizzes using AI. Users upload a PDF or DOCX document, or paste text directly, and receive a customized quiz.
+Quizify is a web app for active recall. It supports multiple choice, matching, true/false, fill-in-the-blank, situational, and mixed quizzes, with adjustable difficulty and question count. Explanations and summaries are core; history, sharing, and analytics depend on deployment configuration, and exports work locally.
 
-## Features
-- Question formats: multiple choice, true/false, fill-in-the-blank, matching pairs, situational scenarios, or a mixed set
-- Adjustable difficulty (easy, medium, hard) and question count (1-50)
-- AI-generated explanations for any question
-- AI-generated one-paragraph study summaries
-- Instant scoring and answer feedback
-- Dark and light mode
+Canonical URLs:
+- https://quizify.netlify.app/
+- https://quizify.netlify.app/sitemap.xml
 
-## How to use
-1. Upload a PDF/DOCX file or paste at least 100 characters of study text.
-2. Choose the number of questions, difficulty, and question format.
-3. Generate the quiz, answer the questions, and review explanations.
-
-## Technical notes
-- Built with Next.js, TypeScript, and Tailwind CSS; quiz generation runs server-side via an AI API (opencode by default).
-- Uploaded documents are parsed locally in the browser; only extracted text is sent to the server and nothing is stored.
+## Technical
+Next.js app. PDF and DOCX files are parsed in the browser; pasted text and extracted content are sent to the server for generation, and a camera image is sent only for OCR. AI generation runs server-side through opencode by default, with Gemini as an optional provider.

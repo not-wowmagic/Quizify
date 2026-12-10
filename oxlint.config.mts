@@ -9,6 +9,8 @@ export default defineConfig({
     "blob-report/**",
     "playwright/.cache/**",
     "node_modules/**",
+    // The instruction-audit harness is evaluation scaffolding, not product code.
+    "audit/**",
     ".agent/**",
     ".agents/**",
     ".claude/**",
@@ -28,6 +30,8 @@ export default defineConfig({
   rules: {
     "anti-slop/no-chained-type-assertions": "error",
     "anti-slop/no-conditional-empty-object-spread": "error",
+    "anti-slop/no-decorative-ui-patterns": "error",
+    "anti-slop/no-em-dash-in-copy": "error",
     "anti-slop/no-known-value-widening": "error",
     "anti-slop/no-module-mocking": "error",
     "anti-slop/no-object-parameters": "error",
@@ -39,6 +43,7 @@ export default defineConfig({
     "anti-slop/no-unknown-returns": "error",
     "anti-slop/no-unknown-type-aliases": "error",
     "anti-slop/no-unsafe-dictionary-type": "error",
+    "anti-slop/no-vacuous-string-assertion": "error",
     "anti-slop/no-widen-then-assert": "error",
     "anti-slop/require-safety-comment-for-type-assertion": "error",
   },
