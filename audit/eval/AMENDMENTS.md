@@ -48,11 +48,18 @@ gains a shared `npm-test` probe (`npm test`, the repository's full suite), inher
 task spec through `probes/shared.probes.json`. The 18 counted runs are not re-run or
 re-scored: their `probes.json` has no `npm-test` entry, and `decide.mjs` records
 `npmTestPassed: null` for them. The pre-registered decision rule is unchanged; the new probe
-adds one more entry to the existing probe pass rate, which the rule already reads.
+adds one more entry to the existing probe pass rate, which the rule already reads, and
+`decide.mjs` lists runs whose `npm-test` failed. A red suite does not set the `catastrophic`
+gate: the pre-registration defines that by status, a zero rubric criterion and typecheck,
+and adding a new gate after the runs would change the rule.
 
 Caveat for future runs on the locked base `73c4fae`: the base `test/env-contract.test.ts`
-walks `docs/` without an `existsSync` guard, so `npm test` fails in conditions B and C, which
-both delete `docs/`. That is why two condition C runs ended with the suite red. The final tree
-has the guard, and a future run based on it will only see genuine test failures.
+walks `docs/` without an `existsSync` guard. Condition C deletes `docs/`, so `npm test` fails
+in C only; B keeps `docs/` and its suite stays green (verified by re-running B and C on the
+base: 226/226 in B, 225/226 in C). That is why two condition C runs ended with the suite red.
+For future runs on `73c4fae` this creates a one-sided probe-rate bias: C loses one probe for a
+reason unrelated to the text under test, which is enough to satisfy the `probe(A) >=
+probe(C)` tiebreak by itself. Re-base later runs on a tree that carries the guard (this branch
+does) or exclude `npm-test` from the probe rate when the base is `73c4fae`.
 
 

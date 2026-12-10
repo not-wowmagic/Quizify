@@ -49,7 +49,7 @@ import { parseTranscript } from './lib/transcript.mjs';
 import { blindRun } from './lib/blind.mjs';
 import { parseRubric } from './lib/rubric.mjs';
 import { runJudge } from './lib/judge.mjs';
-import { runProbes } from './lib/probes.mjs';
+import { resolveSpec, runProbes } from './lib/probes.mjs';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const evalDir = scriptDir;
@@ -190,6 +190,11 @@ async function main() {
       'Refusing to run a worker without a locked base SHA. Pass --base <sha> or set manifest.baseSha (the lead supplies the final base SHA).',
     );
   }
+
+  // Resolve and validate the probe spec before anything expensive runs, so a
+  // typo or an `extends` cycle fails now instead of after the worker.
+  const specPath = probeSpecPath({ repo, taskId, manifest });
+  if (specPath) resolveSpec(specPath);
 
   const runId = runIdFor({ conditionId, taskId, rep });
   const runDir = runDirFor({ repo, conditionId, taskId, rep });
@@ -498,7 +503,6 @@ async function main() {
 
   // ---- probes ------------------------------------------------------------
   const probesStart = Date.now();
-  const specPath = probeSpecPath({ repo, taskId, manifest });
   const probes = await runProbes({
     specPath,
     worktree: materialized.worktree,

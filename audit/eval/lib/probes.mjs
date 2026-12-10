@@ -22,15 +22,24 @@ function expand(value, vars) {
   return out;
 }
 
+function assertProbe(probe, where) {
+  if (!probe || typeof probe !== 'object' || Array.isArray(probe)) {
+    throw new Error(`Probe entry must be an object in ${where}: ${JSON.stringify(probe)}`);
+  }
+}
+
 // A spec may name one or more base specs in `extends`, resolved relative to the
 // file that names them. Base probes run first; a child probe with the same id
 // replaces the base one in place, and copies are concatenated.
-function resolveSpec(specPath, seen = new Set()) {
+export function resolveSpec(specPath, seen = new Set()) {
   const abs = path.resolve(specPath);
   if (!exists(abs)) throw new Error(`Probe spec not found: ${abs}`);
   if (seen.has(abs)) throw new Error(`Probe spec extends cycle at ${abs}`);
   const spec = readJson(abs);
-  if (Array.isArray(spec)) return { probes: spec, copy: [], chain: [abs] };
+  if (Array.isArray(spec)) {
+    for (const probe of spec) assertProbe(probe, abs);
+    return { probes: spec, copy: [], chain: [abs] };
+  }
 
   const parents =
     spec.extends === undefined
@@ -39,23 +48,24 @@ function resolveSpec(specPath, seen = new Set()) {
         ? spec.extends
         : [spec.extends];
   const copy = [];
-  const byId = new Map();
-  const anonymous = [];
+  const probes = [];
   const chain = [abs];
+  const merge = (list) => {
+    for (const probe of list) {
+      assertProbe(probe, abs);
+      const index = probe.id ? probes.findIndex((entry) => entry.id === probe.id) : -1;
+      if (index === -1) probes.push(probe);
+      else probes[index] = probe;
+    }
+  };
   for (const ref of parents) {
     const parent = resolveSpec(path.resolve(path.dirname(abs), String(ref)), new Set(seen).add(abs));
     chain.push(...parent.chain);
     copy.push(...parent.copy);
-    for (const probe of parent.probes) {
-      if (probe && probe.id) byId.set(probe.id, probe);
-      else anonymous.push(probe);
-    }
+    merge(parent.probes);
   }
-  for (const probe of spec.probes || []) {
-    if (probe && probe.id) byId.set(probe.id, probe);
-    else anonymous.push(probe);
-  }
-  return { probes: [...byId.values(), ...anonymous], copy: [...copy, ...(spec.copy || [])], chain };
+  merge(spec.probes || []);
+  return { probes, copy: [...copy, ...(spec.copy || [])], chain };
 }
 
 function copyIntoWorktree({ evalDir, worktree, copy }) {

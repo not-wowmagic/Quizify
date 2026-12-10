@@ -211,8 +211,9 @@ eval base, not a worker defect, and it slightly understates C: C still tied or w
   runs record `npm-test` alongside them and a red suite surfaces as a probe failure. Worker
   tests were judged statically for this study, which is how the two condition C
   `env-contract` failures were found. On the locked base `73c4fae` that test walks `docs/`
-  unguarded, so `npm test` fails in conditions B and C, which delete `docs/`; the final tree
-  guards it.
+  unguarded, and condition C deletes `docs/`, so `npm test` fails in C only while B stays
+  green. For future runs on that base the probe rate is biased against C, as recorded in
+  `AMENDMENTS.md` A6; the final tree guards the walk.
 - Historical `.omo` plans were not deleted: they are gitignored scratch, absent from every
   clean worktree, and three scaffold-only notepads are the only dead files found.
 

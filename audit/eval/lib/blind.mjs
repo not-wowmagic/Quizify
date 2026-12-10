@@ -32,7 +32,6 @@ export function blindDiff(diff, { repo, worktree }) {
   }
   // Any remaining absolute path that points into the eval temp tree.
   text = text.replace(/[A-Za-z]:[\\/][^\s"'<>|]*quizify-eval[\\/][^\s"'<>|]*/gi, '<worktree>');
-  text = text.replace(/[A-Za-z]:[\\/][^\s"'<>|]*quizify-eval[\\/][^\s"'<>|]*/gi, '<worktree>');
 
   const lines = text.split('\n');
   const kept = [];
