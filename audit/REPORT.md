@@ -205,10 +205,14 @@ eval base, not a worker defect, and it slightly understates C: C still tied or w
 - Deleted text is still in git history; a determined agent could recover it. None did.
 - `AGENTS.md` is gitignored upstream. The audit edits the local file; a fresh clone still has
   no root instructions, and the enforced tests are the durable part.
-- The probe suite runs targeted behaviour tests plus typecheck, not the repository's full
-  `npm test`. Worker tests were judged statically and their own runs were audited after the
-  fact, which is how the two condition C `env-contract` failures were found. Future runs
-  should add `npm test` as a probe.
+- The probe suite runs targeted behaviour tests, typecheck and, since 2026-12-11
+  (`9b28933`), the full `npm test` suite. The 18 counted runs predate the `npm-test` probe,
+  so their artifacts record only the targeted probes and `npmTestPassed` is `null`; later
+  runs record `npm-test` alongside them and a red suite surfaces as a probe failure. Worker
+  tests were judged statically for this study, which is how the two condition C
+  `env-contract` failures were found. On the locked base `73c4fae` that test walks `docs/`
+  unguarded, so `npm test` fails in conditions B and C, which delete `docs/`; the final tree
+  guards it.
 - Historical `.omo` plans were not deleted: they are gitignored scratch, absent from every
   clean worktree, and three scaffold-only notepads are the only dead files found.
 
