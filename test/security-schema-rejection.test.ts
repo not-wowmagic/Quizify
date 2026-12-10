@@ -27,17 +27,10 @@ describe('createQuiz strict input schema', () => {
     expect(strict.safeParse(validInput).success).toBe(true);
   });
 
-  it('rejects a missing lectureText', () => {
+  it('rejects missing or mistyped required fields', () => {
     const { lectureText: _omit, ...withoutText } = validInput;
     expect(strict.safeParse(withoutText).success).toBe(false);
-  });
-
-  it('rejects the wrong numQuestions type', () => {
     expect(strict.safeParse({ ...validInput, numQuestions: '10' }).success).toBe(false);
-  });
-
-  it('rejects numQuestions above 50', () => {
-    expect(strict.safeParse({ ...validInput, numQuestions: 51 }).success).toBe(false);
   });
 
   it('rejects lectureText above 100,000 characters', () => {

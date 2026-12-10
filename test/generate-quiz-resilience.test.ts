@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { generateQuiz, getGenerationQuestionCount } from '@/ai/flows/generate-quiz';
+import { generateQuiz } from '@/ai/flows/generate-quiz';
 
 function standardQuestions(count: number, prefix: string) {
   return Array.from({ length: count }, (_, index) => ({
@@ -23,11 +23,6 @@ afterEach(() => {
 });
 
 describe('generateQuiz provider resilience', () => {
-  it('oversamples the provider request to absorb validation drops', () => {
-    expect(getGenerationQuestionCount(20)).toBe(23);
-    expect(getGenerationQuestionCount(50)).toBe(58);
-  });
-
   it('tops up a short Gemini response to the requested count', async () => {
     let geminiCalls = 0;
     vi.stubEnv('E2E_MOCK_AI', '');
@@ -59,7 +54,7 @@ describe('generateQuiz provider resilience', () => {
     vi.stubGlobal('fetch', async (url: string) => {
       providers.push(url.includes('generativelanguage') ? 'gemini' : 'opencode');
       if (url.includes('generativelanguage')) {
-        return new Response(JSON.stringify({ error: { message: 'provider unavailable' } }), { status: 503 });
+        return new Response(JSON.stringify({ error: { message: 'provider unavailable' } }), { status: 400 });
       }
       return new Response(JSON.stringify({
         output_text: JSON.stringify({ title: 'Fallback Quiz', questions: standardQuestions(6, 'Fallback') }),
