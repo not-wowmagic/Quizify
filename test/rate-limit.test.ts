@@ -14,14 +14,10 @@ describe('checkRateLimit (fixed window fallback)', () => {
     vi.useRealTimers();
   });
 
-  it('allows requests up to the limit', async () => {
+  it('allows requests up to the limit and blocks once it is exceeded', async () => {
     for (let i = 0; i < 5; i++) {
       expect((await checkRateLimit('quiz:ip1', 5, 60_000)).allowed).toBe(true);
     }
-  });
-
-  it('blocks once the limit is exceeded', async () => {
-    for (let i = 0; i < 5; i++) await checkRateLimit('quiz:ip1', 5, 60_000);
     const blocked = await checkRateLimit('quiz:ip1', 5, 60_000);
     expect(blocked.allowed).toBe(false);
     expect(blocked.retryAfterSec).toBeGreaterThan(0);
@@ -50,15 +46,10 @@ describe('TtlCache', () => {
     vi.useRealTimers();
   });
 
-  it('stores and retrieves values', () => {
-    const cache = new TtlCache<string>(10, 60_000);
-    cache.set('a', 'value');
-    expect(cache.get('a')).toBe('value');
-  });
-
   it('expires entries after the TTL', () => {
     const cache = new TtlCache<string>(10, 60_000);
     cache.set('a', 'value');
+    expect(cache.get('a')).toBe('value');
     vi.setSystemTime(new Date('2026-08-14T12:01:01Z'));
     expect(cache.get('a')).toBeUndefined();
   });
@@ -75,13 +66,10 @@ describe('TtlCache', () => {
 });
 
 describe('hashPayload', () => {
-  it('is deterministic and stable', () => {
+  it('is deterministic, 64-hex, and differs for different payloads', () => {
     const payload = { text: 'hello world', n: 10 };
     expect(hashPayload(payload)).toBe(hashPayload(payload));
     expect(hashPayload(payload)).toMatch(/^[a-f0-9]{64}$/);
-  });
-
-  it('differs for different payloads', () => {
     expect(hashPayload({ a: 1 })).not.toBe(hashPayload({ a: 2 }));
   });
 });

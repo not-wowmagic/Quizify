@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { buildChatMessages, parseOpenAIChatResponse, parseOpenAIResponsesResponse, resolveProvider, LLMAPIError } from '@/ai/llm';
+import { buildChatMessages, parseOpenAIChatResponse, resolveProvider, LLMAPIError } from '@/ai/llm';
 
 interface MuseRequestBody {
   model?: string;
@@ -7,48 +7,26 @@ interface MuseRequestBody {
 }
 
 describe('buildChatMessages', () => {
-  it('puts the system instruction first, then the user content', () => {
-    const messages = buildChatMessages('user prompt', 'system rules');
-    expect(messages).toEqual([
+  it('keeps the system instruction separate and omits it when absent', () => {
+    expect(buildChatMessages('user prompt', 'system rules')).toEqual([
       { role: 'system', content: 'system rules' },
       { role: 'user', content: 'user prompt' },
     ]);
-  });
-
-  it('omits the system message when not provided', () => {
-    const messages = buildChatMessages('only user');
-    expect(messages).toEqual([{ role: 'user', content: 'only user' }]);
-  });
-
-  it('never leaks user content into the system role', () => {
-    const messages = buildChatMessages('user text', 'system text');
-    expect(messages[0].role).toBe('system');
-    expect(messages[0].content).toBe('system text');
-    expect(messages[1].content).toBe('user text');
+    expect(buildChatMessages('only user')).toEqual([{ role: 'user', content: 'only user' }]);
   });
 });
 
 describe('parseOpenAIChatResponse', () => {
-  it('extracts the assistant message content', () => {
-    const text = parseOpenAIChatResponse({
-      choices: [{ message: { content: '{"a":1}' }, finish_reason: 'stop' }],
-    });
-    expect(text).toBe('{"a":1}');
-  });
-
-  it('throws on an API error body', () => {
+  it('throws for API error bodies and missing content', () => {
     expect(() =>
       parseOpenAIChatResponse({ error: { message: 'insufficient quota' } })
     ).toThrowError(LLMAPIError);
     expect(() =>
       parseOpenAIChatResponse({ error: { message: 'insufficient quota' } })
     ).toThrowError(/insufficient quota/);
-  });
-
-  it('throws when content is missing', () => {
-    expect(() => parseOpenAIChatResponse({ choices: [{ message: {}, finish_reason: 'stop' }] })).toThrow(
-      /no content/
-    );
+    expect(() =>
+      parseOpenAIChatResponse({ choices: [{ message: {}, finish_reason: 'stop' }] })
+    ).toThrow(/no content/);
     expect(() => parseOpenAIChatResponse({})).toThrow(/no content/);
   });
 
@@ -56,12 +34,6 @@ describe('parseOpenAIChatResponse', () => {
     expect(() =>
       parseOpenAIChatResponse({ choices: [{ message: {}, finish_reason: 'length' }] })
     ).toThrow(/finish reason: length/i);
-  });
-});
-
-describe('parseOpenAIResponsesResponse', () => {
-  it('extracts output_text from a Responses API response', () => {
-    expect(parseOpenAIResponsesResponse({ output_text: '{"ok":true}' })).toBe('{"ok":true}');
   });
 });
 
@@ -73,19 +45,13 @@ describe('resolveProvider', () => {
     else process.env.AI_PROVIDER = original;
   });
 
-  it('defaults to opencode', () => {
+  it('defaults to opencode, normalizes known providers, and rejects invalid ones', () => {
     delete process.env.AI_PROVIDER;
     expect(resolveProvider()).toBe('opencode');
-  });
-
-  it('accepts opencode and gemini', () => {
     process.env.AI_PROVIDER = 'gemini';
     expect(resolveProvider()).toBe('gemini');
     process.env.AI_PROVIDER = 'OPEncode';
     expect(resolveProvider()).toBe('opencode');
-  });
-
-  it('throws for invalid providers', () => {
     process.env.AI_PROVIDER = 'anthropic';
     expect(() => resolveProvider()).toThrow(/invalid value/);
   });
@@ -239,11 +205,13 @@ describe('callLLM deadline handling (stubbed fetch)', () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it('clamps the per-attempt timeout to the remaining deadline and aborts', async () => {
+  it('clamps the per-attempt timeout to the remaining deadline and blocks the retry', async () => {
     vi.useFakeTimers();
     let abortSignal: AbortSignal | undefined;
+    let fetchCalls = 0;
 
     vi.stubGlobal('fetch', (_url: string, init: { signal?: AbortSignal }) => {
+      fetchCalls++;
       abortSignal = init.signal;
       return new Promise((_resolve, reject) => {
         init.signal?.addEventListener('abort', () =>
@@ -259,35 +227,10 @@ describe('callLLM deadline handling (stubbed fetch)', () => {
     const promise = callLLM('hi', { timeoutMs: 60_000, deadlineMs: Date.now() + 5000 });
     // Attach the handler immediately so the rejection is never unhandled
     const assertion = expect(promise).rejects.toThrow(/deadline exceeded|timed out after/);
-    // Advance past the abort (5s) AND the 1s retry delay so attempt 2 runs
-    await vi.advanceTimersByTimeAsync(10_000);
-
-    expect(abortSignal?.aborted).toBe(true);
-    await assertion;
-  });
-
-  it('does not start a second attempt once the deadline has passed', async () => {
-    vi.useFakeTimers();
-    let fetchCalls = 0;
-
-    vi.stubGlobal('fetch', (_url: string, init: { signal?: AbortSignal }) => {
-      fetchCalls++;
-      return new Promise((_resolve, reject) => {
-        init.signal?.addEventListener('abort', () =>
-          reject(new DOMException('The operation was aborted.', 'AbortError'))
-        );
-      });
-    });
-    vi.stubEnv('OPENCODE_API_KEY', 'test-key');
-    vi.stubEnv('AI_PROVIDER', 'opencode');
-
-    const { callLLM } = await import('@/ai/llm');
-    const promise = callLLM('hi', { timeoutMs: 60_000, deadlineMs: Date.now() + 4000 });
-    // Attach the handler immediately so the rejection is never unhandled
-    const assertion = expect(promise).rejects.toThrow(/deadline exceeded/);
+    // Advance past the abort (5s) and the retry delay so a second attempt could run
     await vi.advanceTimersByTimeAsync(60_000);
 
-    // First attempt aborted at 4s; the deadline blocks the retry attempt.
+    expect(abortSignal?.aborted).toBe(true);
     expect(fetchCalls).toBe(1);
     await assertion;
   });

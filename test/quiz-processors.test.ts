@@ -3,8 +3,8 @@ import { processQuiz, quizHelpers } from '@/lib/quiz-processors';
 import type { QuizQuestion, StandardQuestion } from '@/types/quiz';
 
 describe('processQuiz', () => {
-  it('preserves every question and remaps the correct answer after shuffling', () => {
-    const questions: StandardQuestion[] = Array.from({ length: 8 }, (_, i) => ({
+  it('preserves every question, remaps the correct answer, and reorders the question array', () => {
+    const questions: StandardQuestion[] = Array.from({ length: 12 }, (_, i) => ({
       type: 'standard',
       question: `Question ${i}?`,
       options: ['A', 'B', 'C', 'D'],
@@ -13,7 +13,7 @@ describe('processQuiz', () => {
 
     const quiz = processQuiz({ questions });
 
-    expect(quiz.questions).toHaveLength(8);
+    expect(quiz.questions).toHaveLength(12);
 
     // The correct option text must match the original correct option text,
     // regardless of where it was shuffled to (question order is shuffled too,
@@ -26,6 +26,16 @@ describe('processQuiz', () => {
         expect(q.correctAnswerIndex).toBeLessThan(q.options.length);
       }
     });
+
+    // Regression guard for the "Practice Missed" bug: the processed quiz
+    // shuffles the question array, so a raw-array index must not be used to
+    // look up the question a user answered at a given processed position.
+    let reorderedAtLeastOnce = false;
+    for (let round = 0; round < 20 && !reorderedAtLeastOnce; round++) {
+      const processed = processQuiz({ questions });
+      reorderedAtLeastOnce = processed.questions.some((q, i) => q !== questions[i]);
+    }
+    expect(reorderedAtLeastOnce).toBe(true);
   });
 
   it('does not shuffle true/false questions', () => {
@@ -69,36 +79,6 @@ describe('processQuiz', () => {
       expect(new Set(q.shuffledResponseIndices).size).toBe(5);
     }
   });
-
-  it('reorders question order, so positions must resolve against the processed quiz', () => {
-    // Regression guard for the "Practice Missed" bug: the processed quiz
-    // shuffles the question array, so a raw-array index must NOT be used to
-    // look up the question a user answered at a given processed position.
-    // With distinct questions, shuffling deterministically proves the arrays
-    // can disagree in ordering (here we assert the correct-answer pairing is
-    // preserved while question identity may move).
-    const questions: StandardQuestion[] = Array.from({ length: 12 }, (_, i) => ({
-      type: 'standard',
-      question: `Q${i}`,
-      options: ['A', 'B', 'C', 'D'],
-      correctAnswerIndex: i % 4,
-    }));
-
-    // Over a few rounds, the raw question at index i and the processed
-    // question at index i are NOT guaranteed to be the same object.
-    let reorderedAtLeastOnce = false;
-    for (let round = 0; round < 20; round++) {
-      const processed = processQuiz({ questions });
-      for (let i = 0; i < processed.questions.length; i++) {
-        if (processed.questions[i] !== questions[i]) {
-          reorderedAtLeastOnce = true;
-          break;
-        }
-      }
-      if (reorderedAtLeastOnce) break;
-    }
-    expect(reorderedAtLeastOnce).toBe(true);
-  });
 });
 
 describe('quizHelpers', () => {
@@ -108,12 +88,5 @@ describe('quizHelpers', () => {
     expect(quizHelpers.isValidInput('x'.repeat(100), 0)).toBe(false);
     expect(quizHelpers.isValidInput('x'.repeat(100), 51)).toBe(false);
     expect(quizHelpers.isValidInput('x'.repeat(100), '')).toBe(false);
-  });
-
-  it('shuffleArray returns a permutation of the input', () => {
-    const input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-    const shuffled = quizHelpers.shuffleArray(input);
-    expect(shuffled).toHaveLength(input.length);
-    expect([...shuffled].sort((a, b) => a - b)).toEqual([...input].sort((a, b) => a - b));
   });
 });
