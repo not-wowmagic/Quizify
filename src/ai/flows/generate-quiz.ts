@@ -141,7 +141,7 @@ export const QuizTitleSchema = z.string().trim().min(1).max(200);
  * Splits text into manageable chunks for better processing
  */
 export function splitTextIntoChunks(text: string, maxLength = 8000): string[] {
-  let sentences: string[] = text.match(/[^.!?]+[.!?]+/g) || [];
+  let sentences: string[] = text.match(/[^.!?]+(?:[.!?]+|$)/g) || [];
   if (sentences.length === 0) {
     sentences = text.split(/\n+/).filter(Boolean);
     if (sentences.length === 0) {
@@ -210,7 +210,7 @@ async function mapWithConcurrency<T, R>(items: T[], limit: number, fn: (item: T,
 export const SIMILARITY_THRESHOLD = 0.85;
 
 function normalizeForCompare(s: string): string {
-  return s.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  return s.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
 }
 
 function levenshteinRatio(a: string, b: string): number {
@@ -312,14 +312,15 @@ export function validateQuestions(raw: QuestionRaw[], context: string): Question
     console.warn(`[generate-quiz] Dropped ${dropped} malformed question(s) from ${context}.`);
   }
 
-  // Dedupe near-identical options on standard questions.
+  // Dedupe near-identical options on standard questions, keeping the order the
+  // questions arrived in (mixed chunks interleave standard and matching).
   const standard = valid.filter((q): q is StandardQuestionRaw => q.type === 'standard');
-  const matching = valid.filter((q): q is MatchingQuestionRaw => q.type === 'matching');
   const deduped = dedupeQuestionOptions(standard);
   if (deduped.length < standard.length) {
     console.warn(`[generate-quiz] Dropped ${standard.length - deduped.length} question(s) with near-duplicate options from ${context}.`);
   }
-  return [...deduped, ...matching];
+  const keptStandard = new Set(deduped);
+  return valid.filter(q => q.type === 'matching' || keptStandard.has(q));
 }
 
 /**

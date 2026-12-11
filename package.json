@@ -13,6 +13,7 @@
     "lint:ox": "oxlint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:tear": "tear test test/cache.tear.ts test/web-redirect.tear.ts --runs 200 --conditions react-server",
     "test:e2e": "playwright test",
     "evals": "vitest run --config vitest.evals.config.mts"
   },
@@ -42,6 +43,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@anomaly/tear": "^0.3.0",
     "@axe-core/playwright": "^4.14.0",
     "@oxlint/plugins": "^1.93.0",
     "@playwright/test": "^1.65.1",
@@ -51,6 +53,7 @@
     "eslint-config-next": "16.4.6",
     "oxlint": "^1.93.0",
     "postcss": "^8.5.30",
+    "server-only": "^0.0.1",
     "tailwindcss": "^3.4.1",
     "typescript": "^5",
     "vitest": "^4.1.12"

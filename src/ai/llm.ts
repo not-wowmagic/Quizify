@@ -74,74 +74,50 @@ export type JsonValue = string | number | boolean | null | JsonValue[] | { [key:
 
 /**
  * Extract the first complete, balanced JSON object (or array) from a string.
- * Handles strings, escapes, and brackets balancing.
+ * Handles strings, escapes, and brackets balancing. Candidates that start
+ * inside prose (for example an unmatched `{` before the payload) are tried in
+ * order; a balanced span that is not valid JSON is skipped in favour of later
+ * candidates.
  */
 export function extractJSON(str: string): JsonValue {
-  const start = str.indexOf('{');
-  const startArray = str.indexOf('[');
-
-  let startIndex = -1;
-  let openChar = '{';
-  let closeChar = '}';
-
-  if (start !== -1 && startArray !== -1) {
-    if (start < startArray) {
-      startIndex = start;
-      openChar = '{';
-      closeChar = '}';
-    } else {
-      startIndex = startArray;
-      openChar = '[';
-      closeChar = ']';
-    }
-  } else if (start !== -1) {
-    startIndex = start;
-    openChar = '{';
-    closeChar = '}';
-  } else if (startArray !== -1) {
-    startIndex = startArray;
-    openChar = '[';
-    closeChar = ']';
+  const candidates: number[] = [];
+  for (let i = 0; i < str.length; i++) {
+    const char = str[i];
+    if (char === '{' || char === '[') candidates.push(i);
   }
 
-  if (startIndex === -1) {
+  if (candidates.length === 0) {
     throw new Error('No valid JSON structure (object or array) found in response.');
   }
 
-  // Try direct parsing from startIndex to last index of closeChar
-  try {
-    const endPos = str.lastIndexOf(closeChar);
-    if (endPos > startIndex) {
-      const candidate = str.substring(startIndex, endPos + 1);
-      return JSON.parse(candidate);
-    }
-  } catch {
-    // Fall back to scanning for brace/bracket balance
-  }
+  for (const startIndex of candidates) {
+    const openChar = str[startIndex];
+    const closeChar = openChar === '{' ? '}' : ']';
 
-  let braceCount = 0;
-  let inString = false;
-  let escape = false;
+    let braceCount = 0;
+    let inString = false;
+    let escape = false;
 
-  for (let i = startIndex; i < str.length; i++) {
-    const char = str[i];
+    for (let i = startIndex; i < str.length; i++) {
+      const char = str[i];
 
-    if (escape) {
-      escape = false;
-      continue;
-    }
+      if (escape) {
+        escape = false;
+        continue;
+      }
 
-    if (char === '\\') {
-      escape = true;
-      continue;
-    }
+      if (char === '\\') {
+        escape = true;
+        continue;
+      }
 
-    if (char === '"') {
-      inString = !inString;
-      continue;
-    }
+      if (char === '"') {
+        inString = !inString;
+        continue;
+      }
 
-    if (!inString) {
+      if (inString) continue;
+
       if (char === openChar) {
         braceCount++;
       } else if (char === closeChar) {
@@ -150,10 +126,10 @@ export function extractJSON(str: string): JsonValue {
           const candidate = str.substring(startIndex, i + 1);
           try {
             return JSON.parse(candidate);
-          } catch (e: unknown) {
-            const message = e instanceof Error ? e.message : String(e);
-            throw new Error(`Failed to parse extracted JSON structure: ${message}. Content: ${candidate}`);
+          } catch {
+            // Not valid JSON on its own: try the next candidate start.
           }
+          break;
         }
       }
     }
