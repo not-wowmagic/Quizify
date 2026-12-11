@@ -31,6 +31,12 @@ export function normalizeQuizTitle(value: string | null | undefined, fallback = 
   if (!title || isGenericTitle(title)) return fallback;
   if (title.length > 80) {
     title = title.slice(0, 80).replace(/\s+\S*$/, '').trim();
+    // Truncation can expose trailing punctuation; strip it again so the
+    // shortened title still ends on content.
+    title = title.replace(/[\s.,:;!?-]+$/, '').trim();
+    // A truncated title can collapse to a generic one ("quiz", etc.);
+    // fall back so normalizing the result again stays a no-op.
+    if (!title || isGenericTitle(title)) return fallback;
   }
   return title || fallback;
 }

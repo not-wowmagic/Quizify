@@ -12,6 +12,7 @@
 
 # testing
 /coverage
+/.tear-failures/
 
 # next.js
 /.next/

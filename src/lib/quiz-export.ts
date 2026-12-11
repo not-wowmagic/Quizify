@@ -6,6 +6,21 @@ import { formatTopicLabel } from '@/lib/utils';
 
 const letter = (index: number) => String.fromCharCode(65 + index);
 
+/**
+ * Encodes a single Anki field so the note stays one line.
+ *
+ * Anki's text importer splits records on unquoted newlines and takes the field
+ * count from the first line, so embedded tabs/newlines have to become inline
+ * text (tab -> space, newline -> `<br>`). The field is quoted, with quotes
+ * doubled, whenever it contains a quote or contained an embedded tab/newline.
+ */
+function ankiField(value: string): string {
+  const hadEmbeddedBreak = /[\t\r\n]/.test(value);
+  const inline = value.replace(/\t/g, ' ').replace(/\r\n|\r|\n/g, '<br>');
+  if (!hadEmbeddedBreak && !inline.includes('"')) return inline;
+  return `"${inline.replace(/"/g, '""')}"`;
+}
+
 /** Builds an Anki-importable TXT file (one note per line: Front<TAB>Back). */
 export function buildAnkiTxt(quiz: Quiz): string {
   const notes: string[] = [];
@@ -18,18 +33,18 @@ export function buildAnkiTxt(quiz: Quiz): string {
         ...q.pairs.map((p, i) => `${i + 1}. ${p.premise}`),
       ].join('\n');
       const back = q.pairs.map((p, i) => `${i + 1}. ${p.response}`).join('\n');
-      notes.push(`${front}\t${back}`);
+      notes.push(`${ankiField(front)}\t${ankiField(back)}`);
     } else {
       const front = [q.question, '', ...q.options.map((opt, i) => `${letter(i)}. ${opt}`)].join('\n');
       const back = `${letter(q.correctAnswerIndex)}. ${q.options[q.correctAnswerIndex]}`;
-      notes.push(`${front}\t${back}`);
+      notes.push(`${ankiField(front)}\t${ankiField(back)}`);
     }
   }
 
   return notes.join('\n');
 }
 
-const beginsFormula = (value: string): boolean => /^[=+@-]/.test(value);
+const beginsFormula = (value: string): boolean => /^[ \t\r\n]*[=+@-]/.test(value);
 
 /** Neutralizes a single answer/term token before it is joined into a cell. */
 const csvToken = (value: string): string => beginsFormula(value) ? `'${value}` : value;

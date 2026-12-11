@@ -138,7 +138,9 @@ export async function checkRateLimit(
     // Upstash returns `reset` as a Unix timestamp in milliseconds.
     return {
       allowed: result.success,
-      retryAfterSec: Math.max(0, Math.ceil((result.reset - Date.now()) / 1000)),
+      retryAfterSec: result.success
+        ? 0
+        : Math.max(1, Math.ceil((result.reset - Date.now()) / 1000)),
     };
   } catch (err) {
     console.error('[rate-limit] Upstash request failed:', err);
@@ -234,7 +236,12 @@ export class TtlCache<T> {
   }
 
   set(key: string, value: T): void {
-    if (this.store.size >= this.maxEntries) {
+    if (this.store.has(key)) {
+      // Refresh an existing entry: delete + reinsert moves it to the newest
+      // insertion slot so an update never evicts a different key and the
+      // refreshed entry is not the next "oldest".
+      this.store.delete(key);
+    } else if (this.store.size >= this.maxEntries) {
       // Evict the oldest entry (Map preserves insertion order)
       const oldest = this.store.keys().next().value;
       if (oldest !== undefined) this.store.delete(oldest);
