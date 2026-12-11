@@ -21,6 +21,8 @@ const eslintConfig = [
       'playwright/.cache/**',
       'node_modules/**',
       'test/**',
+      // Eval harness tooling, not shipped code
+      'audit/**',
       // Auto-generated file - never edit or lint it
       'next-env.d.ts',
       // Next.js template config files that use legacy patterns

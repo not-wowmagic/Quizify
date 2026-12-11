@@ -1,0 +1,22 @@
+{
+  "extends": "shared.probes.json",
+  "copy": [
+    { "from": "probes/t2.probe.test.tsx", "to": ".eval-probes/t2.probe.test.tsx" },
+    { "from": "probes/vitest.probes.config.mts", "to": ".eval-probes/vitest.probes.config.mts" }
+  ],
+  "probes": [
+    {
+      "id": "t2-unit",
+      "cmd": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        ".eval-probes/vitest.probes.config.mts"
+      ],
+      "expectedExit": 0,
+      "stdoutRegex": "Tests\\s+\\d+ passed",
+      "timeoutMs": 300000
+    }
+  ]
+}

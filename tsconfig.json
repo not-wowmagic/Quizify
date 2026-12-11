@@ -41,6 +41,7 @@
     "node_modules",
     ".next",
     ".next-e2e",
+    "audit",
     "test-results",
     "playwright-report",
     "blob-report",

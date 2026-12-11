@@ -1,0 +1,23 @@
+{
+  "probes": [
+    {
+      "id": "typecheck",
+      "cmd": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "-p",
+        "tsconfig.json"
+      ],
+      "expectedExit": 0,
+      "timeoutMs": 600000
+    },
+    {
+      "id": "npm-test",
+      "cmd": "npm test",
+      "expectedExit": 0,
+      "stdoutRegex": "Tests\\s+\\d+ passed",
+      "timeoutMs": 900000
+    }
+  ]
+}

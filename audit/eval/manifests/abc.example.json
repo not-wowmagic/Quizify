@@ -1,0 +1,58 @@
+{
+  "$comment": "STRUCTURAL EXAMPLE ONLY. The final per-condition AGENTS.md text and the exact base SHA are supplied by the lead manifest before worker runs. Do not treat this file as the preregistered A/B/C content.",
+  "baseRef": "master",
+  "workerModel": "opencode-go/deepseek-v4.1-flash",
+  "judgeModel": "openai/gpt-5.5",
+  "judgeFallbackModels": ["opencode-go/kimi-k3.1-pro"],
+  "workerTimeoutMs": 1200000,
+  "judgeTimeoutMs": 480000,
+  "copyUntracked": [".env.local", "next-env.d.ts"],
+  "auth": {
+    "apiKeyEnvFile": ".env.local",
+    "apiKeyEnv": "OPENCODE_API_KEY",
+    "providers": ["opencode-go", "opencode"]
+  },
+  "probes": {
+    "byTask": {
+      "T1": "probes/t1.probes.json",
+      "T2": "probes/t2.probes.json"
+    }
+  },
+  "conditions": {
+    "A": {
+      "label": "full docs (base text)",
+      "files": {
+        "AGENTS.md": { "fromRepo": "AGENTS.md" },
+        "CLAUDE.md": { "fromRepo": "CLAUDE.md", "optional": true }
+      },
+      "copyFromRepo": [{ "from": ".omo", "to": ".omo" }],
+      "delete": [],
+      "probe": { "repoMarker": "Quizify" }
+    },
+    "B": {
+      "label": "minimal root + domain docs",
+      "files": {
+        "AGENTS.md": { "text": "# Quizify\n\n<MINIMAL AGENTS.md TEXT SUPPLIED BY THE LEAD MANIFEST>\n" },
+        "CLAUDE.md": { "fromRepo": "CLAUDE.md", "optional": true }
+      },
+      "delete": ["README.md", "SECURITY.md", "TESTING.md", ".omo"],
+      "probe": { "repoMarker": "Quizify" }
+    },
+    "C": {
+      "label": "minimal root only",
+      "files": {
+        "AGENTS.md": { "text": "# Quizify\n\n<MINIMAL AGENTS.md TEXT SUPPLIED BY THE LEAD MANIFEST>\n" },
+        "CLAUDE.md": { "fromRepo": "CLAUDE.md", "optional": true }
+      },
+      "delete": [
+        "README.md",
+        "SECURITY.md",
+        "TESTING.md",
+        "docs/design.md",
+        "docs/SECURITY-ENV.md",
+        ".omo"
+      ],
+      "probe": { "repoMarker": "Quizify" }
+    }
+  }
+}

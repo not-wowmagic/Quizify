@@ -2,6 +2,8 @@ import 'server-only';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { randomUUID } from 'node:crypto';
 
+import { MOCK_MATCHING, MOCK_STANDARD } from '@/lib/e2e-fixtures';
+
 /**
  * Unified LLM client for Quizify.
  *
@@ -548,77 +550,6 @@ export async function callLLMVision(
 // =========================================
 // Deterministic mock (E2E_MOCK_AI=1, Playwright suite)
 // =========================================
-
-interface MockStandardQuestion {
-  question: string;
-  options: string[];
-  correctAnswerIndex: number;
-  topic: string;
-  supportingText?: string;
-}
-
-const MOCK_STANDARD: MockStandardQuestion[] = [
-  {
-    question: 'Which organelle is responsible for photosynthesis?',
-    options: ['Chloroplast', 'Mitochondria', 'Nucleus', 'Ribosome'],
-    correctAnswerIndex: 0,
-    topic: 'PhotosynthesisOverview',
-    supportingText: 'Photosynthesis occurs in the chloroplast.',
-  },
-  {
-    question: 'What is the main pigment that captures light energy in plants?',
-    options: ['Chlorophyll', 'Melanin', 'Hemoglobin', 'Carotene'],
-    correctAnswerIndex: 0,
-    topic: 'Light-DependentReactions',
-  },
-  {
-    question: 'The Calvin cycle produces which molecule?',
-    options: ['Glucose', 'ATP only', 'Oxygen', 'Water'],
-    correctAnswerIndex: 0,
-    topic: 'CalvinCycle',
-  },
-  {
-    question: 'True or False: Photosynthesis converts light energy into chemical energy.',
-    options: ['True', 'False'],
-    correctAnswerIndex: 0,
-    topic: 'EnergyConversion',
-  },
-  {
-    question: 'Which gas do plants absorb from the atmosphere for photosynthesis?',
-    options: ['Carbon dioxide', 'Oxygen', 'Nitrogen', 'Helium'],
-    correctAnswerIndex: 0,
-    topic: 'GasExchange',
-  },
-  {
-    question: 'Where do the light-dependent reactions take place?',
-    options: ['Thylakoid membrane', 'Stroma', 'Cytoplasm', 'Cell wall'],
-    correctAnswerIndex: 0,
-    topic: 'Light-DependentReactions',
-  },
-  {
-    question: 'Which molecule carries energy from the light reactions to the Calvin cycle?',
-    options: ['ATP and NADPH', 'Glucose and O2', 'Water and CO2', 'Ribulose and starch'],
-    correctAnswerIndex: 0,
-    topic: 'CalvinCycle',
-  },
-  {
-    question: 'What happens to oxygen produced during photosynthesis?',
-    options: ['Released as a byproduct', 'Stored in the vacuole', 'Used to make glucose', 'Converted to carbon dioxide'],
-    correctAnswerIndex: 0,
-    topic: 'GasExchange',
-  },
-];
-
-const MOCK_MATCHING = {
-  question: 'Match each stage of photosynthesis with its location:',
-  pairs: [
-    { premise: 'Light-dependent reactions', response: 'Thylakoid membrane' },
-    { premise: 'Calvin cycle', response: 'Stroma' },
-    { premise: 'Water splitting', response: 'Photosystem II' },
-    { premise: 'Glucose synthesis', response: 'RuBisCO' },
-  ],
-  topic: 'PhotosynthesisOverview',
-};
 
 /** Builds a deterministic mock response matching what the real provider returns. */
 export function mockLLM(prompt: string): string {
